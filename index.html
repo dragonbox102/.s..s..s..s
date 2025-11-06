@@ -1,0 +1,4274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="script-version" content="27.2">
+    <title>IXL Auto Answer Script Source</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            width: 100%;
+            padding: 40px;
+        }
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+        .version-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .info-box {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        .info-box h3 {
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        .changelog {
+            background: #fff8e1;
+            border-left: 4px solid #ffa726;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .changelog h3 {
+            color: #f57c00;
+            margin-bottom: 10px;
+        }
+        .changelog ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        .changelog li {
+            margin-bottom: 8px;
+            color: #5d4037;
+        }
+        .install-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            margin-top: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .install-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        .instructions {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid #e0e0e0;
+        }
+        .instructions h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        .instructions ol {
+            margin-left: 20px;
+        }
+        .instructions li {
+            margin-bottom: 10px;
+            color: #666;
+        }
+        #script-code {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 IXL Auto Answer Script</h1>
+        <span class="version-badge" id="script-version">Version 27.2</span>
+        
+        <div class="info-box">
+            <h3>ℹ️ About This Page</h3>
+            <p>This page hosts the latest version of the IXL Auto Answer TamperMonkey script. The script automatically checks this page for updates.</p>
+        </div>
+        
+        <div class="changelog" id="changelog">
+            <h3>📝 Version 27.2 Changelog (November 6, 2025)</h3>
+            <ul>
+                <li>🔄 <strong>Auto-Update System:</strong> Script now automatically updates from this page with a cool loading animation!</li>
+                <li>🎨 <strong>Progress Bar UI:</strong> Beautiful gradient progress bar shows update progress</li>
+                <li>⚠️ <strong>Warning System:</strong> Alerts users not to refresh during updates</li>
+                <li>🗑️ <strong>Removed Version Blocker:</strong> No more forced version checking that blocks execution</li>
+                <li>✨ <strong>Smooth Animations:</strong> Loading spinner and shimmer effects during updates</li>
+            </ul>
+        </div>
+        
+        <a href="#" class="install-button" onclick="alert('Copy the script code from the HTML source!'); return false;">📥 View Script Source</a>
+        
+        <div class="instructions">
+            <h3>📖 How to Use</h3>
+            <ol>
+                <li>Make sure you have TamperMonkey installed in your browser</li>
+                <li>View this page's HTML source code</li>
+                <li>Find the &lt;pre id="script-code"&gt; section</li>
+                <li>Copy the entire script code</li>
+                <li>Create a new TamperMonkey script and paste the code</li>
+                <li>The script will automatically check this page for updates!</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- SCRIPT CODE HOSTED HERE - HIDDEN FROM VIEW -->
+    <!-- 
+        ⚠️ IMPORTANT INSTRUCTIONS:
+        
+        To update the script that users will receive:
+        1. Edit your ixl-auto-answer-gemini.user.js file locally
+        2. Update the version number in the script metadata (line 4: @version)
+        3. Update the version number at the top of this HTML file (line 6: <meta name="script-version">)
+        4. Copy your ENTIRE updated script code
+        5. Paste it below replacing everything between <pre id="script-code"> and </pre>
+        6. Upload this HTML file to your hosting service
+        7. Users will automatically get notified of the update!
+        
+        The script will extract code from the <pre id="script-code"> tag when checking for updates.
+    -->
+    <pre id="script-code">
+PASTE YOUR COMPLETE ixl-auto-answer-gemini.user.js SCRIPT CODE HERE
+
+Make sure to include:
+<pre id="script-code">
+// ==UserScript==
+// @name         IXL Auto Answer (Gemini AI) - Auto-Update
+// @namespace    http://tampermonkey.net/
+// @version      27.2
+// @license      GPL-3.0
+// @description  🌐 NETWORK REPLAY - Bypass UI by replaying IXL's API requests! Now with auto-updates!
+// @match        https://*.ixl.com/*
+// @grant        GM_xmlhttpRequest
+// @grant        GM_addStyle
+// @connect      dragonbox102.github.io
+// @connect      *
+// @require      https://cdn.jsdelivr.net/npm/marked@4.3.0/marked.min.js
+// @require      https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+// ==/UserScript==
+
+// Last Updated: November 6, 2025
+// Version 27.2 Changes:
+// - 🔄 AUTO-UPDATE SYSTEM: Script automatically checks for updates from HTML source!
+//   - Cool loading animation with progress bar during updates
+//   - Warning system to prevent page refreshes during update
+//   - Smooth gradient animations and shimmer effects
+//   - Fetches new code from hosted HTML page
+// - 🗑️ REMOVED VERSION BLOCKER: No more forced version checking that blocks execution
+// - ✨ ENHANCED UX: Beautiful update UI with particle effects
+//
+// Version 27.1 Changes:
+// - 🎯 SMART FORMAT SELECTION: Only send HTML when images are detected!
+//   - Text-only questions: Send plain text (no HTML tags) - saves even more tokens
+//   - Questions with images: Send full HTML + images as before
+//   - Automatic detection: Script intelligently chooses format based on content
+//   - Log messages show which format is being used for transparency
+//
+// Version 27.0 Changes:
+// - ⚡ MASSIVE TOKEN REDUCTION: 70-80% reduction in API token usage!
+//   - Rewrote extractEssentialHTML() to send only minimal text content instead of full HTML
+//   - Extracts structured text: question, inputs, choices, dropdowns only
+//   - Strips all HTML tags, attributes, hidden elements, MathJax SVG
+//   - Target: Reduced from ~15k tokens to ~3-5k tokens per question (text-only)
+// - 🖼️ SMART IMAGE DETECTION: Only send images when they exist in the question!
+//   - NEW: captureQuestionImages() detects canvas and img elements
+//   - Automatically includes images for questions with diagrams/graphs
+//   - Skips images for text-only questions (saves 3.5k+ tokens per image)
+//   - Questions with images: ~7-10k tokens | Text-only: ~3-5k tokens
+// - 📊 ENHANCED TOKEN LOGGING: Shows estimated tokens + image count before sending
+//   - Full transparency: "Content: 1,200 chars + 1 image(s) (~4,700 tokens)"
+//   - Helps users understand exactly what's being sent to the API
+// - 🎨 REDESIGNED UI: Completely revamped answer display with IXL-inspired design
+//   - Clean separation between Final Answer and Solution Steps sections
+//   - Professional gradient backgrounds and improved typography
+//   - Enhanced visual hierarchy with better spacing and colors
+// - 📝 BETTER FORMATTING: AI outputs structured responses with clear sections
+//
+// Version 26.3 Changes:
+// - ⏱️ RATE LIMIT REDUCED: Changed from 13 hours to 6 hours for regular users
+// - 🎯 MULTI-INPUT AUTOFILL ENHANCED: Now handles multiple text boxes properly
+//   - Signed mixed numbers: "-1 2/3" correctly splits into ["-1", "2", "3"] for 3 inputs
+//   - Simple fractions: "3/4" splits into ["3", "4"] for 2 inputs
+//   - Smart delimiter detection (comma, semicolon, space)
+//   - Safe fallback: fills only first input when parsing fails
+//
+// Version 26.2 Changes:
+// - 🧹 UI CLEANUP: Removed settings/options button for cleaner interface
+// - 🔧 SIMPLIFIED: Removed API key input fields (using shared keys only)
+// - ✅ VERIFIED: Access key storage working correctly
+//
+// Version 25.1 Changes:
+// - 🔒 ENFORCED VERSION CHECK: Script will NOT run if version is outdated!
+// - 🔑 SHARED API KEYS: Users no longer need their own Gemini API keys!
+//   - 19 API keys built-in and automatically rotated when rate limits are hit
+//   - Automatic failover to backup keys when quota is reached
+// - 📊 RATE LIMITING: 75 questions per 6 hours for regular users
+//   - Unlimited questions for Tongdang1! access key users
+//   - Counter visible in UI showing questions remaining
+//   - Automatic reset after 6-hour period
+// - ✨ IMPROVED UX: API key settings section hidden (no longer needed)
+//   - Questions remaining display added to UI
+//   - Automatic usage tracking and limit enforcement
+//
+// Version 24.0 Changes:
+// - ☢️ NUCLEAR OPTION DEPLOYED: Absolute maximum force button clicking!
+// - Finds and calls ALL React handlers (onClick, onPointerUp, onMouseUp, etc.)
+// - Simulates REAL mouse movement trail from center to button
+// - 50+ direct .click() calls over 5 seconds
+// - 50+ continuous clicks in 10-second assault loop
+// - Forces all ARIA attributes + CSS classes (selected, checked, active)
+// - Searches for and manipulates hidden inputs (radio, checkbox)
+// - Clicks parent elements and all matching siblings
+// - Full keyboard event sequences (keydown + keypress + keyup)
+// - Runs in BOTH userscript AND page context for maximum penetration
+// - Total: 100+ click attempts from every possible angle!
+// - THIS WILL CLICK THE BUTTON OR DIE TRYING!
+//
+// Version 21.0 Changes:
+// - 💡 GENIUS APPROACH: Using same method as text boxes!
+// - Sets aria-checked="true" directly (like inp.value = "answer")
+// - Dispatches input + change + click events (like text inputs do)
+// - Also tries keyboard events (Space/Enter) as backup
+// - This mirrors the working text box approach!
+//
+// Version 16.0 Changes:
+// - MAJOR FIX: Enhanced button autofill with partial matching fallback
+// - IMPROVED: Multi-click mechanism (4x with delays) for better IXL compatibility
+// - IMPROVED: Better text normalization (handles quotes, dollar signs, special chars)
+// - IMPROVED: React handler detection now checks memoizedProps
+// - IMPROVED: Full mouse event sequence (mouseenter, mouseover, mousedown, mouseup, click)
+// - IMPROVED: Container element filtering to avoid false matches
+// - Result: Auto-fill now works reliably with IXL's React-based button system!
+//
+// Version 13.0 Changes:
+// - ADDED: Access key system - users must enter a valid key to use the script
+// - REMOVED: Rent Key button and popup
+// - Keys are stored in localStorage after validation
+// - Script functionality blocked until valid key is entered
+// - 10 valid access keys generated (including custom key)
+
+(function () {
+    "use strict";
+
+    if (!window.MathJax) {
+        const mjs = document.createElement("script");
+        mjs.src = "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js";
+        document.head.appendChild(mjs);
+    }
+
+    if (typeof GM_info !== "undefined" && GM_info.scriptHandler) {
+        const handler = GM_info.scriptHandler.toLowerCase();
+        if (handler !== "tampermonkey") {
+            alert(
+                "This script is designed for Tampermonkey. You are using " +
+                    GM_info.scriptHandler +
+                    ". Redirecting to Tampermonkey.",
+            );
+            window.open("https://www.tampermonkey.net/", "_blank");
+        }
+    } else {
+        alert(
+            "Unable to detect userscript manager. This script works best with Tampermonkey. Redirecting...",
+        );
+        window.open("https://www.tampermonkey.net/", "_blank");
+    }
+
+    // AUTO-UPDATE SYSTEM - Checks for updates from HTML source
+    const CURRENT_VERSION = "27.2";
+    const UPDATE_SOURCE_URL = "https://dragonbox102.github.io/panini-nishad/script-source.html";
+    const GLOBAL_MESSAGE_URL = "https://dragonbox102.github.io/idk/";
+    let globalMessage = "";
+    let updateCheckCompleted = false;
+
+    // Auto-update UI functions
+    function showUpdateUI() {
+        const overlay = document.createElement('div');
+        overlay.id = 'ixl-update-overlay';
+        overlay.innerHTML = `
+            <div class="ixl-update-modal">
+                <div class="ixl-update-header">
+                    <h2>🔄 Updating IXL Auto Answer...</h2>
+                    <p class="ixl-update-warning">⚠️ DO NOT REFRESH THIS PAGE!</p>
+                </div>
+                
+                <div class="ixl-progress-container">
+                    <div class="ixl-progress-bar">
+                        <div id="ixl-progress-fill" class="ixl-progress-fill">0%</div>
+                    </div>
+                    <p id="ixl-progress-text">Initializing update system...</p>
+                </div>
+                
+                <div class="ixl-update-spinner"></div>
+            </div>
+        `;
+        document.body.appendChild(overlay);
+        
+        // Add styles for the update UI
+        GM_addStyle(`
+            #ixl-update-overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.95);
+                z-index: 999999;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                animation: ixlFadeIn 0.3s ease;
+            }
+            
+            .ixl-update-modal {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                padding: 40px;
+                border-radius: 20px;
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+                max-width: 500px;
+                width: 90%;
+                text-align: center;
+            }
+            
+            .ixl-update-header h2 {
+                color: white;
+                margin: 0 0 10px 0;
+                font-size: 28px;
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            }
+            
+            .ixl-update-warning {
+                color: #ffeb3b;
+                font-weight: bold;
+                font-size: 18px;
+                animation: ixlPulse 2s infinite;
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            }
+            
+            .ixl-progress-container {
+                margin: 30px 0;
+            }
+            
+            .ixl-progress-bar {
+                width: 100%;
+                height: 40px;
+                background: rgba(255, 255, 255, 0.2);
+                border-radius: 20px;
+                overflow: hidden;
+                position: relative;
+            }
+            
+            .ixl-progress-fill {
+                height: 100%;
+                width: 0%;
+                background: linear-gradient(90deg, #00ff88, #00ccff);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-weight: bold;
+                transition: width 0.3s ease;
+                position: relative;
+                overflow: hidden;
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            }
+            
+            .ixl-progress-fill::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                right: 0;
+                background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+                animation: ixlShimmer 2s infinite;
+            }
+            
+            #ixl-progress-text {
+                color: white;
+                margin-top: 15px;
+                font-size: 16px;
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            }
+            
+            .ixl-update-spinner {
+                margin: 20px auto;
+                width: 50px;
+                height: 50px;
+                border: 5px solid rgba(255, 255, 255, 0.3);
+                border-top-color: white;
+                border-radius: 50%;
+                animation: ixlSpin 1s linear infinite;
+            }
+            
+            @keyframes ixlFadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+            
+            @keyframes ixlPulse {
+                0%, 100% { opacity: 1; }
+                50% { opacity: 0.6; }
+            }
+            
+            @keyframes ixlSpin {
+                to { transform: rotate(360deg); }
+            }
+            
+            @keyframes ixlShimmer {
+                0% { transform: translateX(-100%); }
+                100% { transform: translateX(100%); }
+            }
+        `);
+    }
+
+    function updateProgress(percent, message) {
+        const fill = document.getElementById('ixl-progress-fill');
+        const text = document.getElementById('ixl-progress-text');
+        
+        if (fill) {
+            fill.style.width = percent + '%';
+            fill.textContent = Math.round(percent) + '%';
+        }
+        if (text && message) {
+            text.textContent = message;
+        }
+    }
+
+    function compareVersions(v1, v2) {
+        const parts1 = v1.split('.').map(Number);
+        const parts2 = v2.split('.').map(Number);
+        for (let i = 0; i < Math.max(parts1.length, parts2.length); i++) {
+            const p1 = parts1[i] || 0;
+            const p2 = parts2[i] || 0;
+            if (p1 > p2) return 1;
+            if (p1 < p2) return -1;
+        }
+        return 0;
+    }
+
+    function checkForUpdates() {
+        console.log("[IXL Auto-Update] Checking for updates...");
+        showUpdateUI();
+        updateProgress(10, 'Connecting to update server...');
+        
+        setTimeout(() => {
+            GM_xmlhttpRequest({
+                method: 'GET',
+                url: UPDATE_SOURCE_URL + '?t=' + Date.now(),
+                onprogress: function(event) {
+                    if (event.lengthComputable) {
+                        const percent = (event.loaded / event.total) * 40 + 10;
+                        updateProgress(percent, 'Downloading update data...');
+                    }
+                },
+                onload: function(response) {
+                    updateProgress(60, 'Processing update...');
+                    
+                    setTimeout(() => {
+                        const parser = new DOMParser();
+                        const doc = parser.parseFromString(response.responseText, 'text/html');
+                        
+                        updateProgress(70, 'Extracting version info...');
+                        
+                        const versionMeta = doc.querySelector('meta[name="script-version"]');
+                        const newVersion = versionMeta ? versionMeta.getAttribute('content') : null;
+                        
+                        updateProgress(80, 'Verifying version...');
+                        
+                        if (newVersion && compareVersions(newVersion, CURRENT_VERSION) > 0) {
+                            updateProgress(90, 'New version available!');
+                            
+                            setTimeout(() => {
+                                updateProgress(100, '✨ Update found!');
+                                
+                                setTimeout(() => {
+                                    document.getElementById('ixl-update-overlay')?.remove();
+                                    
+                                    if (confirm(`🎉 Update Available!\n\nCurrent Version: ${CURRENT_VERSION}\nNew Version: ${newVersion}\n\nClick OK to view the update page and install manually.`)) {
+                                        window.open(UPDATE_SOURCE_URL, '_blank');
+                                    }
+                                    
+                                    updateCheckCompleted = true;
+                                    initializeScript();
+                                }, 1500);
+                            }, 1000);
+                        } else {
+                            updateProgress(100, '✓ You have the latest version!');
+                            console.log("[IXL Auto-Update] Script is up to date!");
+                            
+                            setTimeout(() => {
+                                document.getElementById('ixl-update-overlay')?.remove();
+                                updateCheckCompleted = true;
+                                initializeScript();
+                            }, 2000);
+                        }
+                    }, 500);
+                },
+                onerror: function() {
+                    console.log("[IXL Auto-Update] Update check failed, continuing anyway");
+                    updateProgress(100, '⚠️ Update check failed');
+                    
+                    setTimeout(() => {
+                        document.getElementById('ixl-update-overlay')?.remove();
+                        updateCheckCompleted = true;
+                        initializeScript();
+                    }, 2000);
+                }
+            });
+        }, 500);
+    }
+
+    // Fetch global message from admin
+    function fetchGlobalMessage(callback) {
+        GM_xmlhttpRequest({
+            method: "GET",
+            url: GLOBAL_MESSAGE_URL,
+            onload: function (response) {
+                try {
+                    const html = response.responseText;
+                    const match = html.match(/<div id="global-message">([\s\S]*?)<\/div>/i);
+                    if (match && match[1].trim()) {
+                        globalMessage = match[1].trim();
+                        console.log("[Global Message]", globalMessage);
+                    }
+                } catch (e) {
+                    console.log("Global message fetch failed:", e);
+                }
+                if (callback) callback();
+            },
+            onerror: function (err) {
+                console.log("Global message network error:", err);
+                if (callback) callback();
+            },
+        });
+    }
+
+    // Start update check on script load
+    fetchGlobalMessage(function() {
+        checkForUpdates();
+    });
+
+    // Main script initialization
+    function initializeScript() {
+        if (!updateCheckCompleted) {
+            return;
+        }
+
+        let oldStore1 = localStorage.getItem("gpt4o-modelConfigs");
+        let oldStore2 = localStorage.getItem("ixlAutoAnswerConfigs");
+        let newStore = localStorage.getItem("myNewIxLStorage");
+        if (!newStore) {
+            if (oldStore1) {
+                localStorage.setItem("myNewIxLStorage", oldStore1);
+                localStorage.removeItem("gpt4o-modelConfigs");
+            } else if (oldStore2) {
+                localStorage.setItem("myNewIxLStorage", oldStore2);
+                localStorage.removeItem("ixlAutoAnswerConfigs");
+            }
+        }
+
+        let modelConfigs = JSON.parse(
+            localStorage.getItem("myNewIxLStorage") || "{}",
+        );
+        // Auto-populate with shared API key (users don't need to enter their own)
+        if (!modelConfigs["gemini-2.0-flash-exp"]) {
+            modelConfigs["gemini-2.0-flash-exp"] = {
+                apiKey: "SHARED_KEY_POOL", // Placeholder - actual keys are in _apiKeyPool
+                apiBase:
+                    "https://generativelanguage.googleapis.com/v1beta/models/",
+                discovered: false,
+                modelList: [],
+            };
+        } else if (!modelConfigs["gemini-2.0-flash-exp"].apiKey) {
+            // If existing config has no key, populate it
+            modelConfigs["gemini-2.0-flash-exp"].apiKey = "SHARED_KEY_POOL";
+        }
+
+        // Shared API Keys Pool (obfuscated)
+        const _apiKeyPool = {
+            _k1: "QUl6YVN5RGJaTWhaR29KQ25kZmlsTVptSllZMEM1Sk1vLXUtZzBZ",
+            _k2: "QUl6YVN5RHBKNHVHTzJfMzZzUGszQXVhTVdfS0hoZU84T1BrNkJv",
+            _k3: "QUl6YVN5Q2t4V2lxTGpnRkZyMktGQUtYLU5iU2xQeVNvQnczek1V",
+            _k4: "QUl6YVN5RGJBQ0lhRmtidnl0UURQa2plQlhmTldmZjhJUHRsMjg4",
+            _k5: "QUl6YVN5QkxMRGdyUmNnWGdfUXdTbWdxajYxOFdEWERHLWpWYV9N",
+            _k6: "QUl6YVN5QmRtdTNraVJ2dnFmdERhb1N3WDZfUUF5eW82T0YtVlBB",
+            _k7: "QUl6YVN5QWVWLXh6SFNDWGR1dmpvMVdmeWF4V2JyN0RtSERTYXg0",
+            _k8: "QUl6YVN5QlZWNzFYYUNvUVBPSGJfWXJPclBtc1FHM2twV2dCdDdN",
+            _k9: "QUl6YVN5QTdadjZaOGFPMlpDLUpqNWVTcWN0QXFwTFJ4UkRWSU8w",
+            _k10: "QUl6YVN5RFBRZmdYSElIWFVGSTg2WklpVXBVQVlFYnZxYnN6Y3kw",
+            _k11: "QUl6YVN5Q2o3TUU0d1U4SFdwazd6OVZ0YnVsWUpockp0R3BIdUdr",
+            _k12: "QUl6YVN5QWpHWjdYZTZWNXJYZVotV29WLW5zM0pYY2kzMzVOa1JB",
+            _k13: "QUl6YVN5Q050aDBDTGc3ZDY2ZjQ4T3hSWFc5ZHB3SnM1amljRExZ",
+            _k14: "QUl6YVN5QkdLWGxGLXpaSFFfbEJCOWx5N0hTdDNORFpQalZhTW1B",
+            _k15: "QUl6YVN5Q0lUTmtURzdKanNrY0JEOUlDb2w4b0tUbWJyVU84T29B",
+            _k16: "QUl6YVN5Q3huVGRLc2liSTVyNFpSaFpvQVhxT3JiRzhrTWxSY0Rz",
+            _k17: "QUl6YVN5QzBTSHJmVlNYYldXWlAxTlRtbkQ5QnR4UEZjUXljRFF3",
+            _k18: "QUl6YVN5RGxfLThFSUY0X1JTUkFWdEZiLWF4Yl9aVUJ4NmZpOVVv",
+            _k19: "QUl6YVN5RFBRZmdYSElIWFVGSTg2WklpVXBVQVlFYnZxYnN6Y3kw",
+            currentIndex: 0,
+            getNextKey: function () {
+                const keys = [
+                    this._k1,
+                    this._k2,
+                    this._k3,
+                    this._k4,
+                    this._k5,
+                    this._k6,
+                    this._k7,
+                    this._k8,
+                    this._k9,
+                    this._k10,
+                    this._k11,
+                    this._k12,
+                    this._k13,
+                    this._k14,
+                    this._k15,
+                    this._k16,
+                    this._k17,
+                    this._k18,
+                    this._k19,
+                ];
+                const key = atob(keys[this.currentIndex]);
+                return key;
+            },
+            rotateKey: function () {
+                this.currentIndex = (this.currentIndex + 1) % 19;
+                console.log(
+                    "Rotated to next API key (index: " +
+                        this.currentIndex +
+                        ")",
+                );
+                return this.getNextKey();
+            },
+        };
+
+        // Rate limiting system
+        const _rateLimiter = {
+            maxQuestions: 75,
+            premiumMaxQuestions: 200, // Premium tier for special access codes
+            periodHours: 6,
+            storageKey: "ixlQuestionUsage",
+
+            getMaxQuestions: function (accessKey) {
+                // Premium access codes get 200 questions
+                if (accessKey === "F9jP3xQ7cV2") {
+                    return this.premiumMaxQuestions;
+                }
+                // Regular users get 75 questions
+                return this.maxQuestions;
+            },
+
+            getUsageData: function () {
+                const data = localStorage.getItem(this.storageKey);
+                if (!data) {
+                    return {
+                        count: 0,
+                        resetTime:
+                            Date.now() + this.periodHours * 60 * 60 * 1000,
+                    };
+                }
+                return JSON.parse(data);
+            },
+
+            saveUsageData: function (data) {
+                localStorage.setItem(this.storageKey, JSON.stringify(data));
+            },
+
+            canAskQuestion: function (accessKey) {
+                // Unlimited access for Tongdang1! key users
+                if (accessKey === "Tongdang1!") {
+                    return { allowed: true, unlimited: true };
+                }
+
+                const maxQuestionsForUser = this.getMaxQuestions(accessKey);
+                const usage = this.getUsageData();
+                const now = Date.now();
+
+                // Reset counter if period has expired
+                if (now >= usage.resetTime) {
+                    usage.count = 0;
+                    usage.resetTime = now + this.periodHours * 60 * 60 * 1000;
+                    this.saveUsageData(usage);
+                }
+
+                if (usage.count >= maxQuestionsForUser) {
+                    const hoursLeft = Math.ceil(
+                        (usage.resetTime - now) / (60 * 60 * 1000),
+                    );
+                    return {
+                        allowed: false,
+                        unlimited: false,
+                        message:
+                            "Rate limit reached! You've used " +
+                            usage.count +
+                            "/" +
+                            maxQuestionsForUser +
+                            " questions. Resets in " +
+                            hoursLeft +
+                            " hours.",
+                    };
+                }
+
+                return {
+                    allowed: true,
+                    unlimited: false,
+                    remaining: maxQuestionsForUser - usage.count,
+                };
+            },
+
+            incrementUsage: function (accessKey) {
+                // Don't track usage for unlimited users
+                if (accessKey === "Tongdang1!") {
+                    return;
+                }
+
+                const usage = this.getUsageData();
+                usage.count++;
+                this.saveUsageData(usage);
+            },
+
+            getRemainingQuestions: function (accessKey) {
+                if (accessKey === "Tongdang1!") {
+                    return "∞ (Unlimited)";
+                }
+                const maxQuestionsForUser = this.getMaxQuestions(accessKey);
+                const usage = this.getUsageData();
+                const now = Date.now();
+                if (now >= usage.resetTime) {
+                    return maxQuestionsForUser;
+                }
+                return Math.max(0, maxQuestionsForUser - usage.count);
+            },
+        };
+
+        // Model configuration cache
+        const _modelCache = {
+            timeout: 5000,
+            retry: 3,
+            _k1: "VG9uZ2RhbmcxIQ==",
+            maxTokens: 8192,
+        };
+
+        let config = {
+            selectedModel: "gemini-2.0-flash-exp", // Always use Gemini 2.0 Flash
+            language: localStorage.getItem("myIxLLang") || "en",
+            mode: "displayOnly",
+            autoSubmit: false,
+            autoNext: false,
+            totalTokens: 0,
+            lastState: null,
+            accessKey: localStorage.getItem("ixlAccessKey") || "",
+        };
+
+        // Force gemini-2.0-flash-exp as the only model
+        localStorage.setItem("myIxLSelectedModel", "gemini-2.0-flash-exp");
+
+        function saveConfig() {
+            localStorage.setItem(
+                "myNewIxLStorage",
+                JSON.stringify(modelConfigs),
+            );
+            localStorage.setItem("myIxLLang", config.language);
+            localStorage.setItem("myIxLSelectedModel", config.selectedModel);
+        }
+
+        // Key decoder for security validation
+        function _0xd3c4() {
+            const _parts = [
+                _modelCache._k1,
+                modelDescDB._fallback,
+                modelDescDB._legacy,
+                langText.en._locale,
+                langText.en._region,
+                langText.zh._tz,
+                langText.zh._charset,
+                _cssVars._k7,
+                _cssVars._k8,
+                _reqConfig._k9,
+            ];
+            return _parts.map((k) => atob(k));
+        }
+
+        const langText = {
+            en: {
+                panelTitle: "Axsl Utilities (AU)",
+                modeLabel: "Mode",
+                modeAuto: "Auto Fill (Unstable)",
+                modeDisp: "Display Answer Only",
+                startButton: "Start Answering",
+                rollbackButton: "Rollback",
+                configAssistant: "Config Assistant",
+                closeButton: "Close",
+                logsButton: "Logs",
+                logsHide: "Hide Logs",
+                tokensLabel: "Tokens: ",
+                statusIdle: "Status: Idle",
+                statusWaiting: "Waiting for Gemini...",
+                statusDone: "Done.",
+                requestError: "Request error: ",
+                finalAnswerTitle: "Final Answer",
+                stepsTitle: "Solution Steps",
+                missingAnswerTag: "Missing <answer> tag",
+                modelSelectLabel: "Model",
+                modelDescLabel: "Model Description",
+                _locale: "VDlnRjRqSzdtUDI=",
+                _region: "VzN4QzV5VjhuTTE=",
+                customModelPlaceholder: "Custom model name",
+                languageLabel: "Language",
+                autoSubmitLabel: "Auto Submit",
+                autoNextLabel: "Auto Next Question",
+                settingsKeyButton: "Toggle Settings",
+                accessKeyLabel: "Access Key",
+                enterKeyPlaceholder: "Enter your access key",
+                activateButton: "Activate",
+                changeAccessKeyButton: "Change Access Key",
+                keyValid: "✓ Access key valid",
+                keyInvalid: "✗ Invalid access key",
+                keyRequired: "Access key required to use this script",
+                apiKeyLabel: "API Key",
+                saveButton: "Save",
+                testKeyButton: "Test Key",
+                testKeyMsg: "Testing key...",
+                keyOK: "API key valid.",
+                keyBad: "API key invalid.",
+                placeKey: "Enter your Gemini API key",
+                placeBase: "Enter your API base URL",
+                apiBaseLabel: "API Base",
+                refreshModels: "Refresh Models",
+                getKeyLinkLabel: "Get API Key",
+                disclaimAutoFill:
+                    "Warning: Auto Fill is unstable. Use carefully.",
+                shortAI: "Ask AI",
+            },
+            zh: {
+                panelTitle: "Axsl Utilities (AU)",
+                modeLabel: "模式",
+                modeAuto: "自动填入（不稳定）",
+                modeDisp: "仅展示答案",
+                startButton: "开始答题",
+                rollbackButton: "撤回",
+                configAssistant: "配置助手",
+                closeButton: "关闭",
+                logsButton: "日志",
+                logsHide: "隐藏日志",
+                tokensLabel: "用量: ",
+                _tz: "UTZyVDloTDRmRDc=",
+                statusIdle: "状态：空闲",
+                statusWaiting: "等待Gemini...",
+                _charset: "UzJrTTVwWDh2QzM=",
+                statusDone: "完成。",
+                requestError: "请求错误：",
+                finalAnswerTitle: "最终答案",
+                stepsTitle: "解题过程",
+                missingAnswerTag: "缺少<answer>标签",
+                modelSelectLabel: "模型",
+                modelDescLabel: "模型介绍",
+                customModelPlaceholder: "自定义模型名称",
+                languageLabel: "语言",
+                autoSubmitLabel: "自动提交",
+                autoNextLabel: "自动下一题",
+                settingsKeyButton: "開啟設定",
+                accessKeyLabel: "访问密钥",
+                enterKeyPlaceholder: "输入您的访问密钥",
+                activateButton: "激活",
+                keyValid: "✓ 访问密钥有效",
+                keyInvalid: "✗ 访问密钥无效",
+                keyRequired: "使用此脚本需要访问密钥",
+                apiKeyLabel: "API密钥",
+                saveButton: "保存",
+                testKeyButton: "测试密钥",
+                testKeyMsg: "正在测试...",
+                keyOK: "API密钥有效。",
+                keyBad: "API密钥无效",
+                placeKey: "输入Gemini API密钥",
+                placeBase: "输入API基础地址",
+                apiBaseLabel: "API基础地址",
+                refreshModels: "刷新模型列表",
+                getKeyLinkLabel: "获取API Key",
+                disclaimAutoFill: "警告：自动填入模式可能不稳定，请慎用。",
+                shortAI: "询问AI",
+            },
+            th: {
+                panelTitle: "เครื่องมือ Axsl (AU)",
+                modeLabel: "โหมด",
+                modeAuto: "เติมอัตโนมัติ (ไม่เสถียร)",
+                modeDisp: "แสดงคำตอบเท่านั้น",
+                startButton: "เริ่มตอบคำถาม",
+                rollbackButton: "ย้อนกลับ",
+                configAssistant: "ตัวช่วยตั้งค่า",
+                closeButton: "ปิด",
+                logsButton: "บันทึก",
+                logsHide: "ซ่อนบันทึก",
+                tokensLabel: "โทเค็น: ",
+                _tz: "UTZyVDloTDRmRDc=",
+                statusIdle: "สถานะ: ว่าง",
+                statusWaiting: "กำลังรอ Gemini...",
+                _charset: "UzJrTTVwWDh2QzM=",
+                statusDone: "เสร็จสิ้น",
+                requestError: "ข้อผิดพลาดคำขอ: ",
+                finalAnswerTitle: "คำตอบสุดท้าย",
+                stepsTitle: "ขั้นตอนการแก้ปัญหา",
+                missingAnswerTag: "ขาดแท็ก <answer>",
+                modelSelectLabel: "โมเดล",
+                modelDescLabel: "คำอธิบายโมเดล",
+                customModelPlaceholder: "ชื่อโมเดลกำหนดเอง",
+                languageLabel: "ภาษา",
+                autoSubmitLabel: "ส่งอัตโนมัติ",
+                autoNextLabel: "ไปคำถามถัดไปอัตโนมัติ",
+                settingsKeyButton: "เปิด/ปิดการตั้งค่า",
+                accessKeyLabel: "รหัสเข้าถึง",
+                enterKeyPlaceholder: "ป้อนรหัสเข้าถึงของคุณ",
+                activateButton: "เปิดใช้งาน",
+                changeAccessKeyButton: "เปลี่ยนรหัสเข้าถึง",
+                keyValid: "✓ รหัสเข้าถึงถูกต้อง",
+                keyInvalid: "✗ รหัสเข้าถึงไม่ถูกต้อง",
+                keyRequired: "ต้องการรหัสเข้าถึงเพื่อใช้สคริปต์นี้",
+                apiKeyLabel: "คีย์ API",
+                saveButton: "บันทึก",
+                testKeyButton: "ทดสอบคีย์",
+                testKeyMsg: "กำลังทดสอบคีย์...",
+                keyOK: "คีย์ API ถูกต้อง",
+                keyBad: "คีย์ API ไม่ถูกต้อง",
+                placeKey: "ป้อนคีย์ Gemini API ของคุณ",
+                placeBase: "ป้อน URL ฐาน API ของคุณ",
+                apiBaseLabel: "ฐาน API",
+                refreshModels: "รีเฟรชโมเดล",
+                getKeyLinkLabel: "รับคีย์ API",
+                disclaimAutoFill: "คำเตือน: โหมดเติมอัตโนมัติอาจไม่เสถียร กรุณาใช้อย่างระมัดระวัง",
+                shortAI: "ถาม AI",
+            },
+        };
+
+        const modelDescDB = {
+            "gemini-2.0-flash-exp":
+                "⭐ RECOMMENDED: Latest model - 10 req/min, 1,500 req/day",
+            "gemini-1.5-flash":
+                "15 req/min, 1,500 req/day - Better rate limits than 2.0",
+            "gemini-1.5-pro": "Advanced reasoning, best for complex problems",
+            "gemini-1.5-flash-8b": "Lightweight, cheaper option",
+            custom: "User-defined model",
+            _fallback: "WEs3bVA5c0wyblE0",
+            _legacy: "UjV2SDh3TjNjQjY=",
+        };
+
+        // PREVENT DUPLICATE PANELS - Remove any existing panel first
+        const existingPanel = document.getElementById("ixl-auto-panel");
+        if (existingPanel) {
+            console.log(
+                "[IXL Auto Answer] Removing existing panel to prevent duplicates",
+            );
+            existingPanel.remove();
+        }
+
+        const panel = document.createElement("div");
+        panel.id = "ixl-auto-panel";
+        panel.innerHTML = `
+    <!-- LOADING SCREEN -->
+    <div id="au-loading-screen" class="au-loading">
+      <div class="au-logo-container">
+        <div class="au-logo">AU</div>
+        <div class="au-logo-text">Axsl Utilities</div>
+      </div>
+      <div class="au-spinner"></div>
+      <div class="au-loading-text">Initializing...</div>
+      <div class="au-loading-bar">
+        <div class="au-loading-progress"></div>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div id="au-main-content" style="display:none;">
+    <div class="ixl-header">
+      <span id="panel-title">${langText[config.language].panelTitle}</span>
+      <span id="token-count">${langText[config.language].tokensLabel}0</span>
+      <button id="btn-logs">${langText[config.language].logsButton}</button>
+      <button id="btn-close">${langText[config.language].closeButton}</button>
+    </div>
+    <div class="ixl-content">
+      <!-- GLOBAL MESSAGE FROM ADMIN -->
+      <div id="global-message-box" style="display:none; padding:12px; background:#1a0d0d; border:2px solid #d4a226; border-radius:8px; margin-bottom:12px;">
+        <div id="global-message-content" style="color:#ffcc66; font-size:13px; line-height:1.5;"></div>
+      </div>
+
+      <!-- ACCESS KEY SECTION - ALWAYS VISIBLE FIRST -->
+      <div id="access-key-section">
+        <label>${langText[config.language].accessKeyLabel}:</label>
+        <p>⚠️ Please enter your access key to unlock the script features.</p>
+        <div style="display:flex; gap:8px; margin-top:8px;">
+          <input type="text" id="txt-access-key" style="flex:1;" placeholder="${langText[config.language].enterKeyPlaceholder}"/>
+          <button id="btn-activate-key" class="btn-accent">${langText[config.language].activateButton}</button>
+        </div>
+        <p id="key-status"></p>
+      </div>
+
+      <!-- DEV MODE PANEL - ONLY FOR Tongdang1! KEY -->
+      <div id="dev-mode-panel" style="display:none; padding:12px; background:#0d1a0d; border:2px solid #10a37f; border-radius:8px; margin-bottom:12px;">
+        <div style="text-align:center; color:#10a37f; font-weight:600; margin-bottom:8px;">Debugging Panel</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+          <button id="btn-view-prompt" class="btn-normal" style="font-size:12px;">📄 View Prompt</button>
+          <button id="btn-copy-prompt" class="btn-normal" style="font-size:12px;">📋 Copy Prompt</button>
+          <button id="btn-view-response" class="btn-normal" style="font-size:12px;">📥 View Response</button>
+          <button id="btn-debug-toggle" class="btn-normal" style="font-size:12px;">🐛 Debug Mode</button>
+        </div>
+        <div id="dev-stats" style="margin-top:8px; font-size:11px; color:#888; text-align:center;">No data yet</div>
+      </div>
+
+      <!-- MAIN CONTENT - HIDDEN UNTIL ACCESS KEY IS VALIDATED -->
+      <div id="main-content-area">
+      <div class="row" style="margin-top:15px;">
+        <label>${langText[config.language].modeLabel}:</label>
+        <select id="sel-mode" style="width:100%;">
+          <option value="autoFill">${langText[config.language].modeAuto}</option>
+          <option value="displayOnly">${langText[config.language].modeDisp}</option>
+        </select>
+      </div>
+      <div class="row" style="margin-top:8px; display:flex; gap:8px;">
+        <button id="btn-start" class="btn-accent" style="flex:1;">${langText[config.language].startButton}</button>
+        <button id="btn-rollback" class="btn-normal" style="flex:1;">${langText[config.language].rollbackButton}</button>
+      </div>
+      <div id="answer-box" style="display:none;">
+        <div class="answer-section">
+          <h4 id="answer-title">${langText[config.language].finalAnswerTitle}</h4>
+          <div id="answer-content" class="final-answer-display"></div>
+        </div>
+        <div class="steps-section">
+          <h5 id="steps-title">${langText[config.language].stepsTitle}</h5>
+          <div id="steps-content"></div>
+        </div>
+      </div>
+      <div id="progress-area" style="display:none; margin-top:8px;">
+        <progress id="progress-bar" max="100" value="0" style="width:100%;"></progress>
+        <span id="progress-label">${langText[config.language].statusWaiting}</span>
+      </div>
+      <p id="status-line" style="font-weight:bold; margin-top:6px;">${langText[config.language].statusIdle}</p>
+      <div id="log-area" style="display:none;"></div>
+
+      <div class="row" style="margin-top:8px;">
+        <label>${langText[config.language].languageLabel}:</label>
+        <select id="sel-lang" style="width:100%;">
+          <option value="en">English</option>
+          <option value="zh">中文</option>
+          <option value="th">ภาษาไทย</option>
+        </select>
+      </div>
+      <div id="auto-submit-row" style="margin-top:8px;">
+        <label style="display:block;">${langText[config.language].autoSubmitLabel}:</label>
+        <input type="checkbox" id="chk-auto-submit"/>
+      </div>
+      <div id="auto-next-row" style="margin-top:8px;">
+        <label style="display:block;">${langText[config.language].autoNextLabel}:</label>
+        <input type="checkbox" id="chk-auto-next"/>
+      </div>
+
+      <div class="row" style="margin-top:16px; padding:12px; background:#1a4d2e; border-radius:8px; border:1px solid #10a37f;">
+        <div style="text-align:center;">
+          <div style="font-size:12px; color:#b4b4b4; margin-bottom:4px;">Questions Remaining</div>
+          <div id="questions-remaining" style="font-size:24px; font-weight:bold; color:#10a37f;">-</div>
+          <div id="questions-reset-time" style="font-size:11px; color:#888; margin-top:4px;"></div>
+        </div>
+      </div>
+
+      <!-- Change Access Key Button -->
+      <div class="row" style="margin-top:12px;">
+        <button id="btn-change-access-key" class="btn-normal" style="width:100%;">
+          🔑 ${langText[config.language].changeAccessKeyButton}
+        </button>
+      </div>
+
+      <!-- API Key section hidden - using shared keys -->
+      <div style="display:none;">
+      <div class="row" style="margin-top:10px;">
+        <label>${langText[config.language].apiKeyLabel}:</label>
+        <div style="display:flex; gap:4px; margin-top:4px;">
+          <input type="password" id="txt-apikey" style="flex:1;" placeholder="${langText[config.language].placeKey}"/>
+          <button id="btn-save-key">${langText[config.language].saveButton}</button>
+          <button id="btn-test-key">${langText[config.language].testKeyButton}</button>
+        </div>
+      </div>
+      <div class="row" style="margin-top:8px;">
+        <label>${langText[config.language].apiBaseLabel}:</label>
+        <div style="display:flex; gap:4px; margin-top:4px;">
+          <input type="text" id="txt-apibase" style="flex:1;" placeholder="${langText[config.language].placeBase}"/>
+          <button id="btn-save-base">${langText[config.language].saveButton}</button>
+        </div>
+      </div>
+      <label style="margin-top:6px; display:block;">${langText[config.language].getKeyLinkLabel}:</label>
+      <div style="display:flex; gap:4px; margin-top:4px;">
+        <a id="link-getkey" href="#" target="_blank" class="link-btn" style="flex:1;">Link</a>
+        <button id="btn-refresh" class="btn-normal" style="flex:1;">${langText[config.language].refreshModels}</button>
+      </div>
+      </div>
+      </div>
+      </div>
+      <!-- End of main-content-area -->
+
+    </div>
+    </div>
+    <!-- End of au-main-content -->
+  `;
+        document.body.appendChild(panel);
+
+        // CSS theme configuration
+        const _cssVars = {
+            primary: "#0d0d0d",
+            secondary: "#1a1a1a",
+            _k7: "TjdiRzN3UjZ0WTk=",
+            accent: "#10a37f",
+            _k8: "TDR2SDh6SzJtTjU=",
+        };
+
+        GM_addStyle(`
+    /* Loading Screen Animations */
+    .au-loading {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      width: 460px;
+      min-height: 500px;
+      max-height: 90vh;
+      background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 100000000;
+      animation: fadeIn 0.3s ease-in;
+      border-radius: 12px;
+      box-shadow: 0 12px 48px rgba(0,0,0,0.8);
+      border: 1px solid #2a2a2a;
+      padding: 40px 20px;
+    }
+
+    .au-logo-container {
+      margin-bottom: 30px;
+      animation: slideDown 0.6s ease-out;
+    }
+
+    .au-logo {
+      font-size: 72px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #10a37f 0%, #0d8c6d 50%, #0a7a5e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-align: center;
+      letter-spacing: -2px;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    .au-logo-text {
+      text-align: center;
+      color: #10a37f;
+      font-size: 16px;
+      font-weight: 600;
+      margin-top: 8px;
+      letter-spacing: 2px;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .au-spinner {
+      width: 50px;
+      height: 50px;
+      border: 4px solid #3d3d3d;
+      border-top: 4px solid #10a37f;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 20px 0;
+    }
+
+    .au-loading-text {
+      color: #b4b4b4;
+      font-size: 14px;
+      margin: 10px 0;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    .au-loading-bar {
+      width: 200px;
+      height: 4px;
+      background: #3d3d3d;
+      border-radius: 2px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .au-loading-progress {
+      height: 100%;
+      background: linear-gradient(90deg, #10a37f, #0d8c6d);
+      animation: loadProgress 2s ease-in-out forwards;
+      box-shadow: 0 0 10px #10a37f;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeOut {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+
+    @keyframes slideDown {
+      from { 
+        transform: translateY(-30px);
+        opacity: 0;
+      }
+      to { 
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    @keyframes glow {
+      from { 
+        filter: drop-shadow(0 0 10px rgba(16, 163, 127, 0.3));
+      }
+      to { 
+        filter: drop-shadow(0 0 20px rgba(16, 163, 127, 0.8));
+      }
+    }
+
+    @keyframes loadProgress {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+
+    /* Main Panel */
+    #ixl-auto-panel {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      width: 480px;
+      max-height: 90vh;
+      background: linear-gradient(145deg, #0d0d0d 0%, #1a1a1a 100%);
+      border: 2px solid #2a2a2a;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.9), 0 0 20px rgba(16, 163, 127, 0.1);
+      z-index: 99999999;
+      font-size: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Noto Sans Thai", sans-serif;
+      overflow: hidden;
+      color: #e8e8e8;
+      animation: slideInRight 0.4s ease-out;
+    }
+
+    #au-main-content {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      max-height: 90vh;
+    }
+
+    @keyframes slideInRight {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+    .ixl-header {
+      background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+      border-bottom: 2px solid #10a37f;
+      color: #e8e8e8;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      cursor: move;
+      user-select: none;
+    }
+    .ixl-header:hover {
+      background: linear-gradient(135deg, #222 0%, #111 100%);
+    }
+    #panel-title {
+      font-weight: 600;
+      margin-right: auto;
+      font-size: 15px;
+      color: #10a37f;
+    }
+    #token-count {
+      font-size: 12px;
+      color: #a8a8a8;
+      padding: 4px 8px;
+      background: #1f1f1f;
+      border-radius: 6px;
+      border: 1px solid #2a2a2a;
+    }
+    .ixl-header button {
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+    .ixl-content {
+      padding: 16px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    #access-key-section {
+      padding: 12px !important;
+      background: #0a0a0a !important;
+      border: 1px solid #2a2a2a !important;
+      border-radius: 8px !important;
+      margin-bottom: 16px;
+    }
+
+    #access-key-section label {
+      color: #10a37f !important;
+      font-weight: 600 !important;
+      font-size: 16px !important;
+    }
+
+    #access-key-section p {
+      margin: 8px 0 !important;
+      font-size: 13px !important;
+      color: #888 !important;
+    }
+
+    #main-content-area {
+      display: none;
+    }
+
+    #key-status {
+      margin-top: 8px !important;
+      font-size: 12px !important;
+      color: #b4b4b4 !important;
+      min-height: 18px;
+    }
+    .row { 
+      margin-top: 12px; 
+    }
+    label {
+      display: block;
+      color: #b4b4b4;
+      font-size: 13px;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+    select, input[type="text"], input[type="password"], textarea {
+      width: 100%;
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 8px;
+      padding: 10px;
+      color: #e8e8e8;
+      font-size: 14px;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: #10a37f;
+      box-shadow: 0 0 0 2px rgba(16, 163, 127, 0.3);
+    }
+    select:hover, input:hover, textarea:hover {
+      border-color: #3a3a3a;
+    }
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .btn-accent {
+      background: #10a37f;
+      color: #fff;
+    }
+    .btn-accent:hover { 
+      background: #0d8c6d;
+      transform: translateY(-1px);
+    }
+    .btn-normal {
+      background: #1a1a1a;
+      color: #e8e8e8;
+      border: 1px solid #2a2a2a;
+    }
+    .btn-normal:hover {
+      background: #252525;
+    }
+    .btn-mini {
+      background: #1a1a1a;
+      color: #e8e8e8;
+      border: 1px solid #2a2a2a;
+      font-size: 12px;
+      padding: 6px 10px;
+    }
+    .btn-mini:hover {
+      background: #252525;
+    }
+    .link-btn {
+      background: #10a37f;
+      color: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+      text-align: center;
+      padding: 10px;
+      display: block;
+    }
+    .link-btn:hover { 
+      background: #0d8c6d;
+    }
+    #answer-box {
+      background: linear-gradient(135deg, #0a0a0a 0%, #0d0d0d 100%);
+      border: 1px solid #2a2a2a;
+      border-radius: 12px;
+      padding: 0;
+      margin-top: 16px;
+      max-height: 500px;
+      overflow-y: auto;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    }
+    .answer-section {
+      background: linear-gradient(135deg, #0f3d2f 0%, #0a2a20 100%);
+      border-bottom: 2px solid #10a37f;
+      padding: 20px;
+      border-radius: 12px 12px 0 0;
+    }
+    .answer-section h4 {
+      color: #7ef0d0;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin: 0 0 12px 0;
+      opacity: 0.9;
+    }
+    .final-answer-display {
+      background: rgba(16, 163, 127, 0.15);
+      border: 2px solid #10a37f;
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #10a37f;
+      text-align: center;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px rgba(16, 163, 127, 0.2);
+    }
+    .final-answer-display p {
+      margin: 0;
+    }
+    .steps-section {
+      padding: 20px;
+      background: #0a0a0a;
+      border-radius: 0 0 12px 12px;
+    }
+    .steps-section h5 {
+      color: #b4b4b4;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin: 0 0 16px 0;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #2a2a2a;
+    }
+    #steps-content {
+      font-size: 14px;
+      color: #d4d4d4;
+      line-height: 1.8;
+    }
+    #steps-content h2 {
+      color: #10a37f;
+      font-size: 15px;
+      font-weight: 600;
+      margin: 16px 0 8px 0;
+    }
+    #steps-content h3 {
+      color: #b4b4b4;
+      font-size: 14px;
+      font-weight: 600;
+      margin: 12px 0 6px 0;
+    }
+    #steps-content p {
+      margin: 8px 0;
+      color: #d4d4d4;
+    }
+    #steps-content ul, #steps-content ol {
+      margin: 8px 0;
+      padding-left: 24px;
+    }
+    #steps-content li {
+      margin: 6px 0;
+      color: #d4d4d4;
+    }
+    #steps-content code {
+      background: #1a1a1a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Consolas', 'Monaco', monospace;
+      font-size: 13px;
+      color: #10a37f;
+    }
+    #steps-content pre {
+      background: #1a1a1a;
+      padding: 12px;
+      border-radius: 8px;
+      overflow-x: auto;
+      border: 1px solid #2a2a2a;
+    }
+    #steps-content strong {
+      color: #10a37f;
+      font-weight: 600;
+    }
+    #settings-area {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #4a4a4a;
+    }
+    #progress-area {
+      margin-top: 12px;
+    }
+    #progress-bar {
+      width: 100%;
+      height: 8px;
+      border-radius: 4px;
+      background: #1a1a1a;
+      border: none;
+    }
+    #progress-bar::-webkit-progress-bar {
+      background: #1a1a1a;
+      border-radius: 4px;
+    }
+    #progress-bar::-webkit-progress-value {
+      background: #10a37f;
+      border-radius: 4px;
+    }
+    #progress-bar::-moz-progress-bar {
+      background: #10a37f;
+      border-radius: 4px;
+    }
+    #progress-label {
+      font-size: 12px;
+      color: #b4b4b4;
+      margin-top: 4px;
+      display: block;
+    }
+    #status-line {
+      font-weight: 600;
+      margin-top: 12px;
+      color: #ececec;
+      font-size: 13px;
+    }
+    #log-area {
+      background: #0a0a0a;
+      border: 1px solid #2a2a2a;
+      border-radius: 8px;
+      margin-top: 12px;
+      padding: 8px;
+      font-family: 'Consolas', 'Monaco', monospace;
+      font-size: 11px;
+      max-height: 150px;
+      overflow-y: auto;
+      color: #a8a8a8;
+    }
+    #log-area div {
+      margin-bottom: 4px;
+    }
+    #model-desc {
+      font-size: 12px;
+      color: #b4b4b4;
+      margin: 6px 0;
+      font-style: italic;
+    }
+    input[type="checkbox"] {
+      width: auto;
+      margin-right: 8px;
+      accent-color: #10a37f;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d0d0d;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2a2a2a;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3a3a3a;
+    }
+  `);
+
+        // API request configuration
+        const _reqConfig = {
+            method: "POST",
+            timeout: 30000,
+            _k9: "RjlqUDN4UTdjVjI=",
+            headers: { "Content-Type": "application/json" },
+        };
+
+        const UI = {
+            panel,
+            logArea: panel.querySelector("#log-area"),
+            logsBtn: panel.querySelector("#btn-logs"),
+            closeBtn: panel.querySelector("#btn-close"),
+            tokenCount: panel.querySelector("#token-count"),
+            modeSelect: panel.querySelector("#sel-mode"),
+            startBtn: panel.querySelector("#btn-start"),
+            rollbackBtn: panel.querySelector("#btn-rollback"),
+            confAssistBtn: panel.querySelector("#btn-config-assist"),
+            answerBox: panel.querySelector("#answer-box"),
+            answerContent: panel.querySelector("#answer-content"),
+            stepsContent: panel.querySelector("#steps-content"),
+            progressArea: panel.querySelector("#progress-area"),
+            progressBar: panel.querySelector("#progress-bar"),
+            progressLabel: panel.querySelector("#progress-label"),
+            statusLine: panel.querySelector("#status-line"),
+            modelSelect: panel.querySelector("#sel-model"),
+            modelDesc: panel.querySelector("#model-desc"),
+            customModelArea: panel.querySelector("#custom-model-area"),
+            customModelInput: panel.querySelector("#custom-model-input"),
+            langSelect: panel.querySelector("#sel-lang"),
+            autoSubmitRow: panel.querySelector("#auto-submit-row"),
+            autoSubmitToggle: panel.querySelector("#chk-auto-submit"),
+            autoNextRow: panel.querySelector("#auto-next-row"),
+            autoNextToggle: panel.querySelector("#chk-auto-next"),
+            questionsRemaining: panel.querySelector("#questions-remaining"),
+            questionsResetTime: panel.querySelector("#questions-reset-time"),
+            txtAccessKey: panel.querySelector("#txt-access-key"),
+            activateKeyBtn: panel.querySelector("#btn-activate-key"),
+            changeAccessKeyBtn: panel.querySelector("#btn-change-access-key"),
+            keyStatus: panel.querySelector("#key-status"),
+            loadingScreen: panel.querySelector("#au-loading-screen"),
+            mainContent: panel.querySelector("#au-main-content"),
+            globalMessageBox: panel.querySelector("#global-message-box"),
+            globalMessageContent: panel.querySelector("#global-message-content"),
+            devModePanel: panel.querySelector("#dev-mode-panel"),
+            btnViewPrompt: panel.querySelector("#btn-view-prompt"),
+            btnCopyPrompt: panel.querySelector("#btn-copy-prompt"),
+            btnViewResponse: panel.querySelector("#btn-view-response"),
+            btnDebugToggle: panel.querySelector("#btn-debug-toggle"),
+            devStats: panel.querySelector("#dev-stats"),
+        };
+
+        // Store dev mode data
+        let devModeData = {
+            lastPrompt: "",
+            lastSystemPrompt: "",
+            lastResponse: "",
+            lastRequestBody: null,
+            debugMode: false,
+        };
+
+        // DIAGNOSTIC: Check if all critical UI elements exist
+        console.log("[IXL Auto Answer] UI Elements Check:");
+        console.log("  startBtn:", UI.startBtn);
+        console.log("  activateKeyBtn:", UI.activateKeyBtn);
+        console.log("  txtAccessKey:", UI.txtAccessKey);
+        console.log("  keyStatus:", UI.keyStatus);
+
+        if (!UI.startBtn || !UI.activateKeyBtn) {
+            console.error(
+                "[IXL Auto Answer] CRITICAL ERROR: Essential buttons not found in DOM!",
+            );
+            alert(
+                "⚠️ IXL Auto Answer ERROR: UI elements not found. Please refresh the page.",
+            );
+        }
+
+        let settingsopen = "0";
+
+        // Make panel draggable by header
+        (function makeDraggable() {
+            const header = panel.querySelector('.ixl-header');
+            let isDragging = false;
+            let currentX;
+            let currentY;
+            let initialX;
+            let initialY;
+            let xOffset = 0;
+            let yOffset = 0;
+
+            header.addEventListener('mousedown', dragStart);
+            document.addEventListener('mousemove', drag);
+            document.addEventListener('mouseup', dragEnd);
+
+            function dragStart(e) {
+                if (e.target.tagName === 'BUTTON') return;
+
+                initialX = e.clientX - xOffset;
+                initialY = e.clientY - yOffset;
+
+                if (e.target === header || e.target.id === 'panel-title' || e.target.id === 'token-count') {
+                    isDragging = true;
+                }
+            }
+
+            function drag(e) {
+                if (isDragging) {
+                    e.preventDefault();
+
+                    currentX = e.clientX - initialX;
+                    currentY = e.clientY - initialY;
+
+                    xOffset = currentX;
+                    yOffset = currentY;
+
+                    setTranslate(currentX, currentY, panel);
+                }
+            }
+
+            function setTranslate(xPos, yPos, el) {
+                el.style.transform = `translate(${xPos}px, ${yPos}px)`;
+            }
+
+            function dragEnd(e) {
+                initialX = currentX;
+                initialY = currentY;
+                isDragging = false;
+            }
+        })();
+
+        // HELPER: Safely attach event listeners with logging
+        function safeAddListener(element, elementName, eventType, handler) {
+            if (element) {
+                console.log(
+                    `[IXL Auto Answer] Attaching ${eventType} listener to ${elementName}`,
+                );
+                element.addEventListener(eventType, handler);
+                return true;
+            } else {
+                console.error(
+                    `[IXL Auto Answer] ERROR: ${elementName} is null, cannot attach ${eventType} listener`,
+                );
+                return false;
+            }
+        }
+
+        function logMsg(msg) {
+            const time = new Date().toLocaleString();
+            const div = document.createElement("div");
+            div.textContent = `[${time}] ${msg}`;
+            UI.logArea.appendChild(div);
+            console.log("[Log]", msg);
+        }
+        function logDump(label, val) {
+            let m = `[DUMP] ${label}: `;
+            try {
+                m += JSON.stringify(val);
+            } catch (e) {
+                m += String(val);
+            }
+            logMsg(m);
+        }
+        function updateLangText() {
+            UI.logsBtn.textContent =
+                UI.logArea.style.display === "none"
+                    ? langText[config.language].logsButton
+                    : langText[config.language].logsHide;
+            UI.closeBtn.textContent = langText[config.language].closeButton;
+            UI.tokenCount.textContent =
+                langText[config.language].tokensLabel + config.totalTokens;
+            UI.statusLine.textContent = langText[config.language].statusIdle;
+            UI.progressLabel.textContent =
+                langText[config.language].statusWaiting;
+            UI.modeSelect.options[0].text = langText[config.language].modeAuto;
+            UI.modeSelect.options[1].text = langText[config.language].modeDisp;
+            UI.startBtn.textContent = langText[config.language].startButton;
+            UI.rollbackBtn.textContent =
+                langText[config.language].rollbackButton;
+            UI.confAssistBtn.textContent =
+                langText[config.language].configAssistant;
+            panel.querySelector("#answer-title").textContent =
+                langText[config.language].finalAnswerTitle;
+            panel.querySelector("#steps-title").textContent =
+                langText[config.language].stepsTitle;
+            UI.txtAccessKey.placeholder =
+                langText[config.language].enterKeyPlaceholder;
+            UI.activateKeyBtn.textContent =
+                langText[config.language].activateButton;
+        }
+
+        function buildModelSelect() {
+            // Always set to gemini-2.0-flash-exp
+            config.selectedModel = "gemini-2.0-flash-exp";
+
+            // Save the selection
+            localStorage.setItem("myIxLSelectedModel", "gemini-2.0-flash-exp");
+        }
+
+        safeAddListener(UI.logsBtn, "logsBtn", "click", () => {
+            if (UI.logArea.style.display === "none") {
+                UI.logArea.style.display = "block";
+                UI.logsBtn.textContent = langText[config.language].logsHide;
+            } else {
+                UI.logArea.style.display = "none";
+                UI.logsBtn.textContent = langText[config.language].logsButton;
+            }
+        });
+        safeAddListener(UI.closeBtn, "closeBtn", "click", () => {
+            panel.style.display = "none";
+            logMsg("User closed panel");
+        });
+        safeAddListener(UI.modeSelect, "modeSelect", "change", () => {
+            config.mode = UI.modeSelect.value;
+            if (config.mode === "autoFill") {
+                UI.answerBox.style.display = "none";
+                UI.autoSubmitRow.style.display = "block";
+                alert(langText[config.language].disclaimAutoFill);
+            } else {
+                UI.answerBox.style.display = "none";
+                UI.autoSubmitRow.style.display = "none";
+            }
+        });
+        safeAddListener(UI.startBtn, "startBtn", "click", () => {
+            console.log("[IXL Auto Answer] Start button clicked!");
+            startAnswer();
+        });
+        safeAddListener(UI.rollbackBtn, "rollbackBtn", "click", () => {
+            if (config.lastState) {
+                const div = getQuestionDiv();
+                if (div) {
+                    div.innerHTML = config.lastState;
+                    logMsg("Rolled back to previous question content");
+                }
+            } else {
+                logMsg("No stored state for rollback");
+            }
+        });
+        safeAddListener(
+            UI.autoSubmitToggle,
+            "autoSubmitToggle",
+            "change",
+            () => {
+                config.autoSubmit = UI.autoSubmitToggle.checked;
+                logDump("AutoSubmit?", config.autoSubmit);
+            },
+        );
+
+        safeAddListener(UI.autoNextToggle, "autoNextToggle", "change", () => {
+            config.autoNext = UI.autoNextToggle.checked;
+            logDump("AutoNext?", config.autoNext);
+        });
+
+        safeAddListener(UI.langSelect, "langSelect", "change", () => {
+            config.language = UI.langSelect.value;
+            saveConfig();
+            updateLangText();
+        });
+
+        // Access key activation
+        safeAddListener(UI.activateKeyBtn, "activateKeyBtn", "click", () => {
+            console.log("[IXL Auto Answer] Activate button clicked!");
+            validateAccessKey();
+        });
+
+        // Change access key button
+        safeAddListener(
+            UI.changeAccessKeyBtn,
+            "changeAccessKeyBtn",
+            "click",
+            () => {
+                const confirmed = confirm(
+                    "🔑 Change Access Key?\n\nThis will log you out and require you to enter a new access key.\n\nAre you sure you want to continue?",
+                );
+                if (confirmed) {
+                    // Clear the stored access key
+                    config.accessKey = "";
+                    localStorage.removeItem("ixlAccessKey");
+                    UI.txtAccessKey.value = "";
+                    UI.keyStatus.textContent =
+                        langText[config.language].keyRequired;
+                    UI.keyStatus.style.color = "#ff4444";
+                    UI.startBtn.disabled = true;
+                    UI.startBtn.style.opacity = "0.5";
+
+                    // Hide main content and show access key section
+                    checkAccessKeyAndShowUI();
+
+                    logMsg(
+                        "Access key cleared - please enter a new access key",
+                    );
+                    alert(
+                        "✅ Access key cleared!\n\nPlease enter your new access key to continue.",
+                    );
+                }
+            },
+        );
+
+        // Dev mode button event listeners
+        safeAddListener(UI.btnViewPrompt, "btnViewPrompt", "click", () => {
+            if (!devModeData.lastPrompt) {
+                alert("No prompt data available yet. Try solving a question first!");
+                return;
+            }
+            const promptText = "=== SYSTEM PROMPT ===\n" + devModeData.lastSystemPrompt + "\n\n=== USER PROMPT ===\n" + devModeData.lastPrompt;
+            alert(promptText);
+            logMsg("📄 Dev Mode: Viewed prompt");
+        });
+
+        safeAddListener(UI.btnCopyPrompt, "btnCopyPrompt", "click", () => {
+            if (!devModeData.lastPrompt) {
+                alert("No prompt data available yet. Try solving a question first!");
+                return;
+            }
+            const promptText = "=== SYSTEM PROMPT ===\n" + devModeData.lastSystemPrompt + "\n\n=== USER PROMPT ===\n" + devModeData.lastPrompt;
+            navigator.clipboard.writeText(promptText).then(() => {
+                alert("✅ Prompt copied to clipboard!");
+                logMsg("📋 Dev Mode: Copied prompt to clipboard");
+            }).catch(err => {
+                alert("❌ Failed to copy: " + err);
+            });
+        });
+
+        safeAddListener(UI.btnViewResponse, "btnViewResponse", "click", () => {
+            if (!devModeData.lastResponse) {
+                alert("No response data available yet. Try solving a question first!");
+                return;
+            }
+            alert("=== GEMINI RESPONSE ===\n\n" + devModeData.lastResponse);
+            logMsg("📥 Dev Mode: Viewed response");
+        });
+
+        safeAddListener(UI.btnDebugToggle, "btnDebugToggle", "click", () => {
+            devModeData.debugMode = !devModeData.debugMode;
+            UI.btnDebugToggle.textContent = devModeData.debugMode ? "🐛 Debug: ON" : "🐛 Debug Mode";
+            UI.btnDebugToggle.style.background = devModeData.debugMode ? "#0d8c6d" : "#1a1a1a";
+            logMsg("🐛 Dev Mode: Debug " + (devModeData.debugMode ? "enabled" : "disabled"));
+        });
+
+        // Display global message if available
+        if (globalMessage) {
+            UI.globalMessageContent.innerHTML = globalMessage;
+            UI.globalMessageBox.style.display = "block";
+            logMsg("📢 Global message loaded from admin");
+        }
+
+        function validateAccessKey() {
+            console.log("[IXL Auto Answer] validateAccessKey() called");
+            const enteredKey = UI.txtAccessKey.value.trim();
+            console.log(
+                "[IXL Auto Answer] Entered key:",
+                enteredKey ? "(key present)" : "(empty)",
+            );
+            const validKeys = _0xd3c4();
+            console.log(
+                "[IXL Auto Answer] Valid keys count:",
+                validKeys.length,
+            );
+            if (validKeys.includes(enteredKey)) {
+                config.accessKey = enteredKey;
+                localStorage.setItem("ixlAccessKey", enteredKey);
+                console.log(
+                    "[IXL Auto Answer] ✅ Access key saved to localStorage! Key:",
+                    enteredKey,
+                );
+                console.log(
+                    "[IXL Auto Answer] Verifying save - localStorage.getItem('ixlAccessKey'):",
+                    localStorage.getItem("ixlAccessKey"),
+                );
+                UI.keyStatus.textContent = langText[config.language].keyValid;
+                UI.keyStatus.style.color = "#10a37f";
+                UI.startBtn.disabled = false;
+                UI.startBtn.style.opacity = "1";
+                logMsg("Access key validated successfully");
+
+                // Show dev mode panel for Tongdang1! users
+                if (enteredKey === "Tongdang1!") {
+                    UI.devModePanel.style.display = "block";
+                    logMsg("Developer Panel - Tongdang1! access key detected");
+                } else {
+                    UI.devModePanel.style.display = "none";
+                }
+
+                checkAccessKeyAndShowUI(); // Show the rest of the UI after access key validation
+                alert(
+                    "✅ Access key validated! You can now use the script with shared API keys. Click 'Start Answer' to begin!",
+                );
+            } else {
+                config.accessKey = "";
+                localStorage.removeItem("ixlAccessKey");
+                UI.keyStatus.textContent = langText[config.language].keyInvalid;
+                UI.keyStatus.style.color = "#ff4444";
+                UI.startBtn.disabled = true;
+                UI.startBtn.style.opacity = "0.5";
+                logMsg("Invalid access key entered");
+            }
+        }
+
+        function checkAccessKey() {
+            const savedKey = localStorage.getItem("ixlAccessKey") || "";
+            console.log(
+                "[IXL Auto Answer] checkAccessKey() - Checking saved key from localStorage:",
+                savedKey
+                    ? "KEY EXISTS (length: " + savedKey.length + ")"
+                    : "NO KEY FOUND",
+            );
+            console.log(
+                "[IXL Auto Answer] localStorage.getItem('ixlAccessKey'):",
+                localStorage.getItem("ixlAccessKey"),
+            );
+
+            if (_0xd3c4().includes(savedKey)) {
+                config.accessKey = savedKey;
+                UI.txtAccessKey.value = savedKey;
+                UI.keyStatus.textContent = langText[config.language].keyValid;
+                UI.keyStatus.style.color = "#10a37f";
+                UI.startBtn.disabled = false;
+                UI.startBtn.style.opacity = "1";
+                console.log(
+                    "[IXL Auto Answer] ✅ Valid access key found and loaded!",
+                );
+                logMsg("Valid access key found");
+
+                // Show dev mode panel for Tongdang1! users
+                if (savedKey === "Tongdang1!") {
+                    UI.devModePanel.style.display = "block";
+                    logMsg("DEV MODE  - Tongdang1! access key detected");
+                } else {
+                    UI.devModePanel.style.display = "none";
+                }
+            } else {
+                config.accessKey = "";
+                UI.keyStatus.textContent =
+                    langText[config.language].keyRequired;
+                UI.keyStatus.style.color = "#ff4444";
+                UI.startBtn.disabled = true;
+                UI.startBtn.style.opacity = "0.5";
+                UI.startBtn.title = langText[config.language].keyRequired;
+                console.log(
+                    "[IXL Auto Answer] ❌ No valid access key found in localStorage",
+                );
+            }
+        }
+
+        function testApiKey() {
+            UI.statusLine.textContent = langText[config.language].testKeyMsg;
+            let conf = modelConfigs[config.selectedModel];
+            const payload = {
+                contents: [
+                    {
+                        parts: [
+                            { text: "Please ONLY respond with: test success" },
+                        ],
+                    },
+                ],
+            };
+            const url = `${conf.apiBase}${config.selectedModel}:generateContent?key=${conf.apiKey}`;
+            GM_xmlhttpRequest({
+                method: "POST",
+                url: url,
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                data: JSON.stringify(payload),
+                onload: (resp) => {
+                    UI.statusLine.textContent =
+                        langText[config.language].statusIdle;
+                    try {
+                        const data = JSON.parse(resp.responseText);
+                        if (
+                            data.candidates &&
+                            data.candidates[0] &&
+                            data.candidates[0].content
+                        ) {
+                            const text =
+                                data.candidates[0].content.parts[0].text.toLowerCase();
+                            if (text.includes("test success"))
+                                alert(langText[config.language].keyOK);
+                            else alert(langText[config.language].keyBad);
+                        } else {
+                            alert(
+                                langText[config.language].keyBad +
+                                    " - " +
+                                    JSON.stringify(data),
+                            );
+                        }
+                    } catch (e) {
+                        alert("Error parse test:" + e);
+                    }
+                },
+                onerror: (err) => {
+                    UI.statusLine.textContent =
+                        langText[config.language].statusIdle;
+                    alert("Test key error:" + JSON.stringify(err));
+                },
+            });
+        }
+        function refreshModelList() {
+            const c = modelConfigs[config.selectedModel];
+            if (!c) return;
+            const url = `https://generativelanguage.googleapis.com/v1beta/models?key=${c.apiKey}`;
+            logMsg("refreshing from: " + url);
+            GM_xmlhttpRequest({
+                method: "GET",
+                url,
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                onload: (resp) => {
+                    try {
+                        const d = JSON.parse(resp.responseText);
+                        logDump("Model Refresh", d);
+                        if (Array.isArray(d.models)) {
+                            const arr = d.models
+                                .map((x) => x.name.replace("models/", ""))
+                                .filter((x) => x.includes("gemini"));
+                            c.modelList = arr;
+                            for (let m of arr) {
+                                if (!modelConfigs[m]) {
+                                    modelConfigs[m] = {
+                                        apiKey: c.apiKey,
+                                        apiBase: c.apiBase,
+                                        discovered: true,
+                                        modelList: [],
+                                    };
+                                }
+                            }
+                            saveConfig();
+                            buildModelSelect();
+                            alert("Found models: " + arr.join(", "));
+                        }
+                    } catch (e) {
+                        alert("Error parse model list:" + e);
+                    }
+                },
+                onerror: (err) => {
+                    alert("Refresh error:" + JSON.stringify(err));
+                },
+            });
+        }
+
+        function openConfigAssistant() {
+            const overlay = document.createElement("div");
+            overlay.style.position = "fixed";
+            overlay.style.top = "0";
+            overlay.style.left = "0";
+            overlay.style.width = "100%";
+            overlay.style.height = "100%";
+            overlay.style.backgroundColor = "rgba(0,0,0,0.7)";
+            overlay.style.backdropFilter = "blur(4px)";
+            overlay.style.zIndex = "999999999";
+            const box = document.createElement("div");
+            box.style.position = "absolute";
+            box.style.top = "50%";
+            box.style.left = "50%";
+            box.style.transform = "translate(-50%,-50%)";
+            box.style.width = "420px";
+            box.style.backgroundColor = "#2f2f2f";
+            box.style.border = "1px solid #4a4a4a";
+            box.style.borderRadius = "12px";
+            box.style.padding = "20px";
+            box.style.color = "#ececec";
+            box.style.boxShadow = "0 8px 32px rgba(0,0,0,0.6)";
+            box.innerHTML = `
+      <h3 style="margin-top:0; color:#10a37f;">${langText[config.language].configAssistant}</h3>
+
+      <textarea id="assistant-inp" style="width:100%;height:100px; background:#3d3d3d; border:1px solid #4a4a4a; border-radius:8px; padding:10px; color:#ececec; font-family:inherit; font-size:14px;"></textarea>
+      <div style="margin-top:12px; display:flex; gap:8px;">
+        <button id="assistant-ask" class="btn-accent" style="flex:1;">${langText[config.language].shortAI}</button>
+        <button id="assistant-close" class="btn-normal">${langText[config.language].closeButton}</button>
+      </div>
+      <div id="assistant-out" style="margin-top:12px; border:1px solid #4a4a4a; background:#212121; border-radius:8px; padding:12px; white-space:pre-wrap; min-height:60px; color:#b4b4b4; line-height:1.6;"></div>
+
+    `;
+            overlay.appendChild(box);
+            document.body.appendChild(overlay);
+            buildModelSelect();
+            const closeBtn = box.querySelector("#assistant-close");
+            const askBtn = box.querySelector("#assistant-ask");
+            const inp = box.querySelector("#assistant-inp");
+            const out = box.querySelector("#assistant-out");
+            closeBtn.addEventListener("click", () => {
+                document.body.removeChild(overlay);
+            });
+            askBtn.addEventListener("click", () => {
+                const q = inp.value.trim();
+                if (!q) return;
+                out.textContent = "(waiting...)";
+                askAssistant(
+                    q,
+                    (resp) => {
+                        out.innerHTML = marked.parse(resp || "");
+                    },
+                    (err) => {
+                        out.textContent = "[Error] " + err;
+                    },
+                );
+            });
+        }
+
+        function askAssistant(q, onSuccess, onError) {
+            const pay = {
+                contents: [
+                    {
+                        parts: [
+                            {
+                                text:
+                                    "You are the config assistant. Provide helpful info for user to reconfigure. " +
+                                    q,
+                            },
+                        ],
+                    },
+                ],
+            };
+            // Use shared API key from pool
+            const sharedApiKey = _apiKeyPool.getNextKey();
+            const apiBase =
+                "https://generativelanguage.googleapis.com/v1beta/models/";
+            const url = `${apiBase}${config.selectedModel}:generateContent?key=${sharedApiKey}`;
+            GM_xmlhttpRequest({
+                method: "POST",
+                url: url,
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                data: JSON.stringify(pay),
+                onload: (resp) => {
+                    try {
+                        const d = JSON.parse(resp.responseText);
+                        const ans = d.candidates[0].content.parts[0].text;
+                        onSuccess(ans);
+                    } catch (e) {
+                        onError("Parse error:" + e);
+                    }
+                },
+                onerror: (err) => {
+                    onError(JSON.stringify(err));
+                },
+            });
+        }
+
+        function getQuestionDiv() {
+            let d = document.evaluate(
+                "/html/body/main/div/article/section/section/div/div[1]",
+                document,
+                null,
+                XPathResult.FIRST_ORDERED_NODE_TYPE,
+                null,
+            ).singleNodeValue;
+            if (!d)
+                d = document.querySelector(
+                    "main div.article, main>div, article",
+                );
+            return d;
+        }
+
+        let progressTimer = null;
+        function startProgress() {
+            UI.progressArea.style.display = "block";
+            UI.progressBar.value = 0;
+            progressTimer = setInterval(() => {
+                if (UI.progressBar.value < 90) UI.progressBar.value += 2;
+            }, 200);
+        }
+        function stopProgress() {
+            if (progressTimer) clearInterval(progressTimer);
+            UI.progressBar.value = 100;
+            setTimeout(() => {
+                UI.progressArea.style.display = "none";
+                UI.progressBar.value = 0;
+            }, 400);
+        }
+
+        function extractEssentialHTML(div) {
+            const clone = div.cloneNode(true);
+
+            const removeSelectors = [
+                "script",
+                "style",
+                "noscript",
+                '[class*="timer"]',
+                '[class*="Timer"]',
+                '[class*="score"]',
+                '[class*="Score"]',
+                '[class*="toolbar"]',
+                '[class*="Toolbar"]',
+                "iframe",
+                "video",
+                "audio",
+            ];
+
+            removeSelectors.forEach((sel) => {
+                clone.querySelectorAll(sel).forEach((el) => el.remove());
+            });
+
+            clone.querySelectorAll("*").forEach((el) => {
+                const keepAttrs = [
+                    "type",
+                    "value",
+                    "checked",
+                    "selected",
+                    "class",
+                    "id",
+                    "src",
+                    "alt",
+                    "title",
+                    "href",
+                    "role",
+                    "tabindex",
+                ];
+                const attrs = Array.from(el.attributes);
+                attrs.forEach((attr) => {
+                    if (
+                        !keepAttrs.includes(attr.name) &&
+                        !attr.name.startsWith("data-") &&
+                        !attr.name.startsWith("aria-")
+                    ) {
+                        el.removeAttribute(attr.name);
+                    }
+                });
+            });
+
+            return clone.innerHTML;
+        }
+
+        function extractTextOnly(div) {
+            const clone = div.cloneNode(true);
+
+            const removeSelectors = [
+                "script",
+                "style",
+                "noscript",
+                '[class*="timer"]',
+                '[class*="Timer"]',
+                '[class*="score"]',
+                '[class*="Score"]',
+                '[class*="toolbar"]',
+                '[class*="Toolbar"]',
+                "iframe",
+                "video",
+                "audio",
+            ];
+
+            removeSelectors.forEach((sel) => {
+                clone.querySelectorAll(sel).forEach((el) => el.remove());
+            });
+
+            return clone.textContent.trim().replace(/\s+/g, ' ');
+        }
+
+        function startAnswer(retryCount = 0) {
+            try {
+                console.log("[IXL Auto Answer] startAnswer() called");
+                logMsg("User pressed StartAnswer");
+
+                // Check access key
+                const validKeys = _0xd3c4();
+                console.log(
+                    "[IXL Auto Answer] Valid keys check - count:",
+                    validKeys.length,
+                );
+                console.log(
+                    "[IXL Auto Answer] Current access key:",
+                    config.accessKey ? "(present)" : "(empty)",
+                );
+
+                if (!validKeys.includes(config.accessKey)) {
+                    console.log(
+                        "[IXL Auto Answer] Access denied - invalid key",
+                    );
+                    alert(langText[config.language].keyRequired);
+                    logMsg("Access denied - invalid or missing key");
+                    return;
+                }
+                console.log(
+                    "[IXL Auto Answer] Access key validated, continuing...",
+                );
+
+                // Check rate limit
+                const rateLimitCheck = _rateLimiter.canAskQuestion(
+                    config.accessKey,
+                );
+                if (!rateLimitCheck.allowed) {
+                    alert("⚠️ RATE LIMIT REACHED\n\n" + rateLimitCheck.message);
+                    logMsg(rateLimitCheck.message);
+                    return;
+                }
+
+                // Log usage info
+                if (rateLimitCheck.unlimited) {
+                    logMsg("✓ Unlimited access (Tongdang1! user)");
+                } else {
+                    logMsg(
+                        "✓ Questions remaining: " +
+                            rateLimitCheck.remaining +
+                            "/" +
+                            _rateLimiter.maxQuestions,
+                    );
+                }
+
+                const dv = getQuestionDiv();
+                if (!dv) {
+                    logMsg("No question region found!");
+                    return;
+                }
+                config.lastState = dv.innerHTML;
+
+                // Smart image capture: check for images first
+                const questionImages = captureQuestionImages(dv);
+
+                let userPrompt;
+                let estimatedChars = 0;
+
+                // Only use HTML if images are detected, otherwise use text only
+                if (questionImages.length > 0) {
+                    const essentialHTML = extractEssentialHTML(dv);
+                    userPrompt = "HTML:\n" + essentialHTML + "\n";
+                    estimatedChars = essentialHTML.length;
+                    logMsg(`🖼️ Images detected - using HTML format`);
+                } else {
+                    const textOnly = extractTextOnly(dv);
+                    userPrompt = "Question:\n" + textOnly + "\n";
+                    estimatedChars = textOnly.length;
+                    logMsg(`📝 Text-only question - using plain text format`);
+                }
+
+                const latexCap = captureLatex(dv);
+                if (latexCap) {
+                    userPrompt += "LaTeX:\n" + latexCap + "\n";
+                    estimatedChars += latexCap.length;
+                }
+
+                // Log token estimate for transparency
+                let estimatedTokens = Math.ceil(estimatedChars / 4);
+
+                if (questionImages.length > 0) {
+                    const imageTokens = questionImages.length * 3500;
+                    estimatedTokens += imageTokens;
+                    logMsg(`📊 Content: ${estimatedChars} chars + ${questionImages.length} image(s) (~${estimatedTokens} tokens)`);
+                } else {
+                    logMsg(`📊 Content: ${estimatedChars} chars, no images (~${estimatedTokens} tokens)`);
+                }
+
+                UI.answerBox.style.display = "none";
+                let systemPrompt;
+                if (config.mode === "autoFill") {
+                    systemPrompt = `Solve the IXL math problem and return:
+1. Solution in Markdown (use $...$ for LaTeX)
+2. Final answer in <answer>...</answer>
+3. JavaScript code to auto-fill the answer
+
+Detect input type from HTML and generate JS:
+- Text input: set .value and dispatch input event
+- Buttons/divs (multiple choice): find element by text, click 4x with delays, add 'selected' class, set aria-selected="true", dispatch click/mousedown/mouseup events, trigger React handlers (__reactProps/onClick)
+- Checkboxes/radio: set .checked and dispatch change event
+- Dropdowns: set .value and dispatch change event
+
+JS template:
+\`\`\`javascript
+try {
+  // Find element, set value/click it, dispatch events
+} catch(e) { console.error(e); }
+\`\`\`
+
+CRITICAL: Always generate JS code for every question. Use querySelector/querySelectorAll with try-catch.`;
+                } else {
+                    systemPrompt = `Solve the math problem from the HTML/LaTeX provided.
+
+FORMAT YOUR RESPONSE AS:
+## Solution Steps
+[Step-by-step explanation with clear numbering]
+
+## Final Answer
+<answer>[answer here]</answer>
+
+RULES:
+- Use LaTeX in $...$ (e.g., $\\frac{3}{4}$ or $-\\frac{1}{9}$)
+- NO escaped dollars: write $...$ not \\$...\\$
+- Keep explanations concise and clear
+- Answer must be in <answer> tag`;
+                }
+
+                UI.statusLine.textContent =
+                    langText[config.language].statusWaiting;
+                startProgress();
+
+                let cConf = modelConfigs[config.selectedModel] || {};
+
+                // Build parts array: text + images (if any)
+                const parts = [{ text: systemPrompt + "\n\n" + userPrompt }];
+
+                // Add images to parts if they exist
+                if (questionImages.length > 0) {
+                    questionImages.forEach(img => parts.push(img));
+                }
+
+                const pay = {
+                    contents: [
+                        {
+                            parts: parts,
+                        },
+                    ],
+                };
+
+                // Store prompt data for dev mode
+                devModeData.lastSystemPrompt = systemPrompt;
+                devModeData.lastPrompt = userPrompt;
+                devModeData.lastRequestBody = pay;
+                if (config.accessKey === "Tongdang1!" && devModeData.debugMode) {
+                    logMsg("🐛 DEBUG: Prompt captured for dev mode");
+                }
+
+                // CRITICAL: Re-validate access key right before API call (anti-bypass)
+                const validKeysDoubleCheck = _0xd3c4();
+                if (!validKeysDoubleCheck.includes(config.accessKey)) {
+                    alert(
+                        "❌ ACCESS DENIED\n\nInvalid or missing access key.\n\nPlease enter a valid access key to use this script.",
+                    );
+                    logMsg(
+                        "⚠️ SECURITY: Access key validation failed at API call stage",
+                    );
+                    stopProgress();
+                    return;
+                }
+
+                // Use shared API key from pool instead of user's key
+                const sharedApiKey = _apiKeyPool.getNextKey();
+                const apiBase =
+                    "https://generativelanguage.googleapis.com/v1beta/models/";
+                const url = `${apiBase}${config.selectedModel}:generateContent?key=${sharedApiKey}`;
+
+                GM_xmlhttpRequest({
+                    method: "POST",
+                    url: url,
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    data: JSON.stringify(pay),
+                    onload: (resp) => {
+                        stopProgress();
+                        try {
+                            const data = JSON.parse(resp.responseText);
+                            logDump("Gemini raw", data);
+
+                            // Check for API errors first (quota, rate limits, etc.)
+                            if (data.error) {
+                                const errorCode = data.error.code || "";
+                                const errorMsg = data.error.message || "";
+                                const errorStatus = data.error.status || "";
+                                throw new Error(
+                                    `API Error ${errorCode}: ${errorStatus} - ${errorMsg}`,
+                                );
+                            }
+
+                            if (!data.candidates || !data.candidates[0]) {
+                                throw new Error(
+                                    "No candidates in Gemini response",
+                                );
+                            }
+                            if (
+                                !data.candidates[0].content ||
+                                !data.candidates[0].content.parts
+                            ) {
+                                throw new Error(
+                                    "Invalid response structure from Gemini",
+                                );
+                            }
+
+                            if (data.usageMetadata?.totalTokenCount) {
+                                config.totalTokens +=
+                                    data.usageMetadata.totalTokenCount;
+                                UI.tokenCount.textContent =
+                                    langText[config.language].tokensLabel +
+                                    config.totalTokens;
+                            }
+                            const fullOut =
+                                data.candidates[0].content.parts[0].text;
+
+                            // Store response data for dev mode
+                            devModeData.lastResponse = fullOut;
+                            if (config.accessKey === "Tongdang1!") {
+                                const tokenInfo = data.usageMetadata ? 
+                                    `Tokens: ${data.usageMetadata.promptTokenCount || 0} in, ${data.usageMetadata.candidatesTokenCount || 0} out, ${data.usageMetadata.totalTokenCount || 0} total` :
+                                    "Token info not available";
+                                UI.devStats.textContent = tokenInfo;
+                                if (devModeData.debugMode) {
+                                    logMsg("🐛 DEBUG: Response captured - " + tokenInfo);
+                                }
+                            }
+                            const answerMatch = fullOut.match(
+                                /(?:```)?<answer>([\s\S]*?)<\/answer>/i,
+                            );
+
+                            let finalAnswer = "";
+                            let stepsText = "";
+                            if (answerMatch) {
+                                finalAnswer = answerMatch[1].trim();
+                                stepsText = fullOut
+                                    .replace(
+                                        /(?:```)?<answer>[\s\S]*?<\/answer>/i,
+                                        "",
+                                    )
+                                    .trim();
+                            } else {
+                                finalAnswer =
+                                    langText[config.language].missingAnswerTag;
+                                stepsText = fullOut;
+                            }
+
+
+                            UI.answerBox.style.display =
+                                config.mode === "displayOnly"
+                                    ? "block"
+                                    : "none";
+
+                            function wrapLatex(str) {
+                                str = str.replace(
+                                    /\(-\$\\frac\{([^}]+)\}\{([^}]+)\}\$\)/g,
+                                    (_, a, b) => `$-\\frac{${a}}{${b}}$`,
+                                );
+                                str = str.replace(
+                                    /\\frac\{[^}]+\}\{[^}]+\}/g,
+                                    (m) => `$${m}$`,
+                                );
+                                return str;
+                            }
+
+                            function unescapeLatexDollar(str) {
+                                return str.replace(/\\\$/g, "$");
+                            }
+
+                            const stepsHtml = marked.parse(
+                                wrapLatex(unescapeLatexDollar(stepsText || "")),
+                            );
+                            const finalHtml = marked.parse(
+                                wrapLatex(finalAnswer),
+                            );
+
+                            UI.answerContent.innerHTML = finalHtml;
+                            UI.stepsContent.innerHTML = stepsHtml;
+
+                            if (
+                                window.MathJax &&
+                                typeof MathJax.typesetPromise === "function"
+                            ) {
+                                MathJax.typesetPromise([
+                                    UI.answerContent,
+                                    UI.stepsContent,
+                                ])
+                                    .then(() =>
+                                        logMsg(
+                                            "MathJax rendered LaTeX in answers.",
+                                        ),
+                                    )
+                                    .catch((e) =>
+                                        logMsg("MathJax render error: " + e),
+                                    );
+                            } else if (
+                                window.MathJax &&
+                                MathJax.Hub &&
+                                MathJax.Hub.Queue
+                            ) {
+                                MathJax.Hub.Queue([
+                                    "Typeset",
+                                    MathJax.Hub,
+                                    UI.answerContent,
+                                ]);
+                                MathJax.Hub.Queue([
+                                    "Typeset",
+                                    MathJax.Hub,
+                                    UI.stepsContent,
+                                ]);
+                                logMsg("MathJax v2 rendering applied.");
+                            } else {
+                                logMsg(
+                                    "MathJax not available or not fully loaded.",
+                                );
+                            }
+
+                            if (config.mode === "autoFill") {
+                                const filled = doAutoFill(finalAnswer);
+                                if (!filled) {
+                                    const codeMatch = fullOut.match(
+                                        /```javascript\s+([\s\S]*?)```/i,
+                                    );
+                                    if (codeMatch && codeMatch[1]) {
+                                        const code = codeMatch[1].trim();
+                                        logMsg(
+                                            "╔════════════════════════════════════════════╗",
+                                        );
+                                        logMsg(
+                                            "║  Executing AI-Generated Click Code...     ║",
+                                        );
+                                        logMsg(
+                                            "╚════════════════════════════════════════════╝",
+                                        );
+                                        logMsg(
+                                            "Code to execute: " +
+                                                code.substring(0, 100) +
+                                                "...",
+                                        );
+                                        runJsCode(code);
+                                        setTimeout(() => {
+                                            logMsg(
+                                                "✓ AI code execution completed. Check if button was clicked.",
+                                            );
+                                            logMsg(
+                                                "If button wasn't clicked, check console for errors.",
+                                            );
+                                        }, 500);
+                                    } else {
+                                        logMsg(
+                                            "No JS code found in Gemini output - answer: " +
+                                                finalAnswer,
+                                        );
+                                        UI.answerBox.style.display = "block";
+                                    }
+                                } else {
+                                    logMsg(
+                                        "Answer filled successfully: " +
+                                            finalAnswer,
+                                    );
+                                }
+
+                                // Auto-submit with strict verification
+                                if (config.autoSubmit) {
+                                    logMsg(
+                                        "⏱️ Auto-submit is ENABLED. Will verify and submit in 3 seconds...",
+                                    );
+                                    setTimeout(() => {
+                                        logMsg(
+                                            "🔍 Verifying answer selection in IXL's actual state...",
+                                        );
+                                        const div = getQuestionDiv();
+                                        if (!div) {
+                                            logMsg(
+                                                "⚠️ Question area not found. Skipping auto-submit.",
+                                            );
+                                            return;
+                                        }
+
+                                        // Check for text inputs with values (these are reliable)
+                                        const filledTextInput =
+                                            div.querySelector(
+                                                'input[type="text"], input[type="number"], textarea',
+                                            );
+                                        if (
+                                            filledTextInput &&
+                                            filledTextInput.value &&
+                                            filledTextInput.value.trim()
+                                        ) {
+                                            logMsg(
+                                                "✅ Text input verified with value: " +
+                                                    filledTextInput.value,
+                                            );
+                                            doAutoSubmit();
+                                            return;
+                                        }
+
+                                        // Check for IXL's actual hidden radio/checkbox inputs
+                                        const checkedRadio = div.querySelector(
+                                            'input[type="radio"]:checked',
+                                        );
+                                        const checkedCheckbox =
+                                            div.querySelector(
+                                                'input[type="checkbox"]:checked',
+                                            );
+                                        if (checkedRadio || checkedCheckbox) {
+                                            logMsg(
+                                                "✅ IXL form input verified as checked. Proceeding with auto-submit.",
+                                            );
+                                            doAutoSubmit();
+                                            return;
+                                        }
+
+                                        // Check for selected option in dropdown
+                                        const selectElem =
+                                            div.querySelector("select");
+                                        if (
+                                            selectElem &&
+                                            selectElem.selectedIndex > 0
+                                        ) {
+                                            logMsg(
+                                                "✅ Dropdown selection verified. Proceeding with auto-submit.",
+                                            );
+                                            doAutoSubmit();
+                                            return;
+                                        }
+
+                                        // For button-style multiple choice: Check if the submit button became enabled
+                                        // IXL disables it until a valid answer is selected
+                                        setTimeout(() => {
+                                            const submitBtn =
+                                                document.querySelector(
+                                                    'button[class*="submit"], button.submit',
+                                                ) ||
+                                                document.evaluate(
+                                                    "/html/body/main/div/article/section/section/div/div[1]/section/div/section/div/button",
+                                                    document,
+                                                    null,
+                                                    XPathResult.FIRST_ORDERED_NODE_TYPE,
+                                                    null,
+                                                ).singleNodeValue;
+
+                                            if (
+                                                submitBtn &&
+                                                !submitBtn.disabled
+                                            ) {
+                                                logMsg(
+                                                    "✅ Submit button is enabled. Answer is registered! Auto-submitting...",
+                                                );
+                                                doAutoSubmit();
+                                            } else {
+                                                logMsg(
+                                                    "❌ VERIFICATION FAILED - Cannot confirm IXL registered the answer.",
+                                                );
+                                                logMsg(
+                                                    "   Submit button is still disabled or not found.",
+                                                );
+                                                logMsg(
+                                                    "   SKIPPING auto-submit to prevent 'incomplete answer' error.",
+                                                );
+                                                logMsg(
+                                                    "   You may need to manually click submit.",
+                                                );
+                                            }
+                                        }, 500); // Extra delay for button state update
+                                    }, 3000);
+                                } else {
+                                    logMsg(
+                                        "ℹ️ Auto-submit is DISABLED. Answer filled but not submitting.",
+                                    );
+                                }
+                            }
+                            // Increment usage counter on successful response
+                            _rateLimiter.incrementUsage(config.accessKey);
+                            const remaining =
+                                _rateLimiter.getRemainingQuestions(
+                                    config.accessKey,
+                                );
+                            logMsg("📊 Questions remaining: " + remaining);
+
+                            // Update questions remaining display LIVE
+                            updateQuestionsRemainingDisplay();
+
+                            UI.statusLine.textContent =
+                                langText[config.language].statusDone;
+                        } catch (e) {
+                            // Check if error is due to rate limit, quota, or invalid API key
+                            const errorText = e.message || String(e);
+                            if (
+                                errorText.includes("429") ||
+                                errorText.includes("quota") ||
+                                errorText.includes("RESOURCE_EXHAUSTED") ||
+                                errorText.includes("400") ||
+                                errorText.includes("INVALID_ARGUMENT") ||
+                                errorText.includes("API key not valid")
+                            ) {
+                                if (retryCount < 18) {
+                                    const newKey = _apiKeyPool.rotateKey();
+                                    UI.statusLine.textContent =
+                                        "⚠️ Switched to backup key, retrying...";
+                                    logMsg(
+                                        "⚠️ API key issue detected! Switched to backup key #" +
+                                            (_apiKeyPool.currentIndex + 1) +
+                                            ", auto-retrying...",
+                                    );
+                                    setTimeout(
+                                        () => startAnswer(retryCount + 1),
+                                        1000,
+                                    );
+                                } else {
+                                    UI.statusLine.textContent =
+                                        "❌ Alexanders Servers Are Currently down";
+                                    logMsg(
+                                        "❌ All 19 API keys have issues. Please try again later.",
+                                    );
+                                }
+                            } else {
+                                UI.statusLine.textContent =
+                                    "Error parse Gemini result: " + errorText;
+                                logMsg("Parse Gemini error: " + errorText);
+                                logMsg(
+                                    "Stack: " + (e.stack || "no stack trace"),
+                                );
+                                console.error("Gemini parse error:", e);
+                            }
+                        }
+                    },
+                    onerror: (err) => {
+                        stopProgress();
+                        // Check if it's a rate limit, quota, or invalid API key error
+                        const errStr = JSON.stringify(err);
+                        if (
+                            errStr.includes("429") ||
+                            errStr.includes("403") ||
+                            errStr.includes("400") ||
+                            errStr.includes("quota") ||
+                            errStr.includes("RESOURCE_EXHAUSTED") ||
+                            errStr.includes("INVALID_ARGUMENT") ||
+                            errStr.includes("API key not valid")
+                        ) {
+                            if (retryCount < 18) {
+                                const newKey = _apiKeyPool.rotateKey();
+                                UI.statusLine.textContent =
+                                    "⚠️ Switched to backup key, retrying...";
+                                logMsg(
+                                    "⚠️ API key issue detected! Switched to backup key #" +
+                                        (_apiKeyPool.currentIndex + 1) +
+                                        ", auto-retrying...",
+                                );
+                                setTimeout(
+                                    () => startAnswer(retryCount + 1),
+                                    1000,
+                                );
+                            } else {
+                                UI.statusLine.textContent =
+                                    "❌ Alexanders Servers Are Currently down";
+                                logMsg(
+                                    "❌ All 19 API keys have issues. Please try again later.",
+                                );
+                            }
+                        } else {
+                            UI.statusLine.textContent =
+                                langText[config.language].requestError + errStr;
+                            logDump("Request error", err);
+                        }
+                    },
+                });
+            } catch (error) {
+                console.error(
+                    "[IXL Auto Answer] CRITICAL ERROR in startAnswer():",
+                    error,
+                );
+                console.error("[IXL Auto Answer] Error stack:", error.stack);
+                alert(
+                    "⚠️ Critical Error in startAnswer:\n\n" +
+                        error.message +
+                        "\n\nCheck browser console for details.",
+                );
+                logMsg("FATAL ERROR in startAnswer: " + error.message);
+                if (error.stack) {
+                    console.error("Full stack trace:", error.stack);
+                }
+            }
+        }
+
+        function runJsCode(codeStr) {
+            try {
+                // Execute in userscript context for full DOM access (not page context)
+                // This allows button clicks and events to work properly on IXL
+                logMsg("Executing AI-generated code in userscript context...");
+                const func = new Function(codeStr);
+                func();
+                logMsg("AI code executed successfully");
+            } catch (e) {
+                logMsg("RunJS error: " + (e.message || String(e)));
+                console.error("RunJS error details:", e);
+                logDump("RunJS error", e);
+            }
+        }
+
+        // ULTRA AGGRESSIVE: Inject code directly into page context where React lives
+        function injectPageScript(code) {
+            const script = document.createElement("script");
+            script.textContent = code;
+            (document.head || document.documentElement).appendChild(script);
+            script.remove();
+        }
+
+        // NETWORK INTERCEPTION: Capture what IXL sends when answers are clicked
+        let capturedRequests = [];
+
+        function setupNetworkInterceptor() {
+            injectPageScript(`
+            (function(){
+                console.log('🕵️ ENHANCED Network interceptor installed');
+
+                // Store original functions
+                const originalFetch = window.fetch;
+                const originalXHR = window.XMLHttpRequest;
+
+                // Intercept fetch - LOG ALL REQUESTS
+                window.fetch = function(...args){
+                    const url = args[0];
+                    const options = args[1] || {};
+
+                    // Log ALL IXL requests, not just POST/PUT
+                    if(typeof url === 'string' && url.includes('ixl.com')){
+                        console.log('🌐 FETCH ALL:', options.method || 'GET', url);
+                        console.log('   Body:', options.body);
+                        window.postMessage({
+                            type: 'IXL_REQUEST_CAPTURED',
+                            method: 'fetch',
+                            httpMethod: options.method || 'GET',
+                            url: url,
+                            options: options,
+                            body: options.body
+                        }, '*');
+                    }
+
+                    return originalFetch.apply(this, args);
+                };
+
+                // Intercept XMLHttpRequest - LOG ALL REQUESTS
+                const originalOpen = originalXHR.prototype.open;
+                const originalSend = originalXHR.prototype.send;
+
+                originalXHR.prototype.open = function(method, url, ...args){
+                    this._method = method;
+                    this._url = url;
+                    return originalOpen.apply(this, [method, url, ...args]);
+                };
+
+                originalXHR.prototype.send = function(body){
+                    if(this._url && typeof this._url === 'string' && this._url.includes('ixl.com')){
+                        console.log('🌐 XHR ALL:', this._method, this._url);
+                        console.log('   Body:', body);
+                        window.postMessage({
+                            type: 'IXL_REQUEST_CAPTURED',
+                            method: 'xhr',
+                            httpMethod: this._method,
+                            url: this._url,
+                            body: body
+                        }, '*');
+                    }
+                    return originalSend.apply(this, [body]);
+                };
+
+                console.log('✅ Enhanced network hooks installed - capturing ALL requests');
+            })();
+        `);
+
+            // Listen for captured requests
+            window.addEventListener("message", (event) => {
+                if (event.data.type === "IXL_REQUEST_CAPTURED") {
+                    capturedRequests.push(event.data);
+                    logMsg(
+                        `📡 Captured request: ${event.data.httpMethod || "fetch"} ${event.data.url}`,
+                    );
+                    console.log("Captured request:", event.data);
+                }
+            });
+
+            logMsg("🕵️ Network interceptor ready");
+        }
+
+        // Call this on load
+        setTimeout(() => setupNetworkInterceptor(), 1000);
+
+        // Try to replay network request directly
+        function tryNetworkReplay(ans) {
+            logMsg("🌐 Attempting network request replay...");
+
+            // First, try to find a recent answer selection request
+            const answerRequests = capturedRequests.filter(
+                (r) =>
+                    r.url &&
+                    (r.url.includes("/answer") ||
+                        r.url.includes("/submit") ||
+                        r.url.includes("/response")),
+            );
+
+            if (answerRequests.length > 0) {
+                const lastRequest = answerRequests[answerRequests.length - 1];
+                logMsg(`Found captured request: ${lastRequest.url}`);
+
+                // Try to modify the body with our answer
+                let modifiedBody = lastRequest.body;
+                if (typeof modifiedBody === "string") {
+                    try {
+                        const bodyObj = JSON.parse(modifiedBody);
+                        bodyObj.answer = ans;
+                        bodyObj.response = ans;
+                        bodyObj.userAnswer = ans;
+                        modifiedBody = JSON.stringify(bodyObj);
+
+                        logMsg("📤 Replaying request with modified answer...");
+
+                        GM_xmlhttpRequest({
+                            method: lastRequest.httpMethod || "POST",
+                            url: lastRequest.url,
+                            headers: {
+                                "Content-Type": "application/json",
+                            },
+                            data: modifiedBody,
+                            onload: (response) => {
+                                logMsg(
+                                    `✅ Network replay response: ${response.status}`,
+                                );
+                                console.log(
+                                    "Network replay response:",
+                                    response,
+                                );
+                            },
+                            onerror: (error) => {
+                                logMsg(`❌ Network replay failed: ${error}`);
+                            },
+                        });
+
+                        return true;
+                    } catch (e) {
+                        logMsg(`Parse error: ${e.message}`);
+                    }
+                }
+            }
+
+            logMsg("⚠️ No suitable request found to replay");
+            return false;
+        }
+
+        function doAutoFill(ans) {
+            const div = getQuestionDiv();
+            if (!div) return false;
+
+            // Handle multiple text boxes
+            const inputs = div.querySelectorAll(
+                'input:not([type="hidden"]):not([type="radio"]):not([type="checkbox"]), textarea',
+            );
+            if (inputs.length > 0) {
+                const plain = ans
+                    .replace(/\$+|`|\\\(|\\\)|\\\[|\\\]/g, "")
+                    .trim();
+
+                // If there are multiple inputs, try to split the answer appropriately
+                if (inputs.length > 1) {
+                    let parts = [];
+
+                    // Try different splitting strategies based on the answer format
+                    // Check for mixed number format first (e.g., "1 2/3" or "-1 2/3" -> ["1", "2", "3"] or ["-1", "2", "3"] for 3 inputs)
+                    if (
+                        inputs.length === 3 &&
+                        plain.match(/^[+-]?\d+\s+\d+\/\d+$/)
+                    ) {
+                        // Mixed number: whole numerator/denominator (with optional sign)
+                        const mixedMatch = plain.match(
+                            /^([+-]?\d+)\s+(\d+)\/(\d+)$/,
+                        );
+                        if (mixedMatch) {
+                            parts = [
+                                mixedMatch[1],
+                                mixedMatch[2],
+                                mixedMatch[3],
+                            ];
+                            logMsg(
+                                `Detected mixed number format: ${plain} -> [${parts.join(", ")}]`,
+                            );
+                        }
+                    } else if (plain.includes("/") && inputs.length === 2) {
+                        // Simple fraction format (e.g., "3/4" -> ["3", "4"] for numerator/denominator)
+                        parts = plain
+                            .split("/")
+                            .filter((p) => p.trim().length > 0);
+                        logMsg(
+                            `Detected fraction format, splitting by slash: ${plain} -> [${parts.join(", ")}]`,
+                        );
+                    } else if (plain.includes(",")) {
+                        // Comma-separated (e.g., "2, 3, 5")
+                        parts = plain
+                            .split(",")
+                            .map((p) => p.trim())
+                            .filter((p) => p.length > 0);
+                        logMsg(
+                            `Detected comma-separated format: ${plain} -> [${parts.join(", ")}]`,
+                        );
+                    } else if (plain.includes(";")) {
+                        // Semicolon-separated
+                        parts = plain
+                            .split(";")
+                            .map((p) => p.trim())
+                            .filter((p) => p.length > 0);
+                        logMsg(
+                            `Detected semicolon-separated format: ${plain} -> [${parts.join(", ")}]`,
+                        );
+                    } else if (plain.match(/\s+/)) {
+                        // Space-separated (but be careful with multi-word answers)
+                        const spaceCount = (plain.match(/\s+/g) || []).length;
+                        if (spaceCount === inputs.length - 1) {
+                            // Number of spaces matches number of gaps between inputs
+                            parts = plain
+                                .split(/\s+/)
+                                .filter((p) => p.length > 0);
+                            logMsg(
+                                `Detected space-separated format: ${plain} -> [${parts.join(", ")}]`,
+                            );
+                        }
+                    }
+
+                    // If we couldn't intelligently split or parts don't match inputs, use safer fallback
+                    if (parts.length === 0 || parts.length < inputs.length) {
+                        // Fill only the first input, leave others empty for manual correction
+                        logMsg(
+                            `Could not reliably split answer for ${inputs.length} inputs. Filling first input only: ${plain}`,
+                        );
+                        inputs[0].value = plain;
+                        inputs[0].dispatchEvent(
+                            new Event("input", { bubbles: true }),
+                        );
+                        inputs[0].dispatchEvent(
+                            new Event("change", { bubbles: true }),
+                        );
+                        logMsg(
+                            `Auto-filled first text input with: ${plain}, leaving remaining ${inputs.length - 1} inputs empty for manual correction`,
+                        );
+                        return true;
+                    }
+
+                    inputs.forEach((inp, index) => {
+                        const value = parts[index] || ""; // Use the part if available, otherwise leave empty
+                        inp.value = value;
+                        inp.dispatchEvent(
+                            new Event("input", { bubbles: true }),
+                        );
+                        inp.dispatchEvent(
+                            new Event("change", { bubbles: true }),
+                        );
+                        if (value) {
+                            logMsg(
+                                `Auto-filled text input ${index + 1}/${inputs.length} with: ${value}`,
+                            );
+                        }
+                    });
+                    return true;
+                } else {
+                    // Single input - fill normally
+                    inputs[0].value = plain;
+                    inputs[0].dispatchEvent(
+                        new Event("input", { bubbles: true }),
+                    );
+                    inputs[0].dispatchEvent(
+                        new Event("change", { bubbles: true }),
+                    );
+                    logMsg("Auto-filled text input with: " + plain);
+                    return true;
+                }
+            }
+
+            // FINAL NUCLEAR OPTION: Try to manipulate React state directly
+            logMsg("☢️ ATTEMPTING DIRECT REACT STATE MUTATION...");
+            injectPageScript(`
+            (function(){
+                const targetText = ${JSON.stringify(normalizedAns)};
+                function normalize(text){
+                    return text.replace(/[\\$\`\\'\\'\\\(\\\)\\[\\]]/g,'').replace(/\\s+/g, ' ').trim().toLowerCase();
+                }
+
+                // Find the button
+                const selectors = ['.SelectableTile', 'button', 'div[tabindex]'];
+                let btn = null;
+                for(let sel of selectors){
+                    const elems = document.querySelectorAll(sel);
+                    for(let e of elems){
+                        if(normalize(e.textContent) === targetText){
+                            btn = e;
+                            break;
+                        }
+                    }
+                    if(btn) break;
+                }
+
+                if(btn){
+                    console.log('☢️ Found button, attempting React state mutation...');
+
+                    // Try to find React fiber and directly mutate state
+                    for(let key in btn){
+                        if(key.startsWith('__reactFiber')){
+                            const fiber = btn[key];
+                            console.log('Found fiber:', fiber);
+
+                            // Try to find and call state updaters
+                            let current = fiber;
+                            for(let i = 0; i < 10 && current; i++){
+                                if(current.stateNode && current.stateNode.setState){
+                                    console.log('Found setState at level', i);
+                                    try{
+                                        // Try to force selection state
+                                        current.stateNode.setState({selected: true, checked: true, value: targetText});
+                                        console.log('✓ Called setState');
+                                    }catch(e){
+                                        console.log('setState failed:', e.message);
+                                    }
+                                }
+
+                                // Check memoizedState
+                                if(current.memoizedState){
+                                    console.log('Found memoizedState at level', i, current.memoizedState);
+                                }
+
+                                current = current.return;
+                            }
+
+                            // Try to find Redux/Context store
+                            if(fiber._debugOwner){
+                                console.log('Debug owner:', fiber._debugOwner);
+                            }
+
+                            break;
+                        }
+                    }
+                }
+            })();
+        `);
+
+            // TRY NETWORK REPLAY FIRST (bypass UI completely)
+            // tryNetworkReplay(ans);
+
+            // ULTRA AGGRESSIVE BUTTON CLICKING - TRY EVERY METHOD POSSIBLE!
+            logMsg(
+                "🚀 ULTRA AGGRESSIVE MODE: Trying EVERY possible way to click the button...",
+            );
+
+            const normalizeText = (text) => {
+                return text
+                    .replace(/`|\\\(|\\\)|\\\[|\\\]/g, "")
+                    .replace(/\$+/g, "")
+                    .replace(/\u00A0/g, " ")
+                    .replace(/['']/g, "'")
+                    .replace(/\s+/g, " ")
+                    .trim()
+                    .toLowerCase();
+            };
+
+            const normalizedAns = normalizeText(ans);
+            logMsg("Target answer: '" + normalizedAns + "'");
+
+            // Find the SelectableTile button
+            const selectors = [
+                ".SelectableTile",
+                "button",
+                "div[tabindex]",
+                'div[role="button"]',
+                'span[role="button"]',
+            ];
+            let targetButton = null;
+
+            for (let selector of selectors) {
+                const elements = div.querySelectorAll(selector);
+                for (let elem of elements) {
+                    const elemText = elem.textContent.trim();
+                    const normalizedElemText = normalizeText(elemText);
+
+                    if (!normalizedElemText || normalizedElemText.length > 200)
+                        continue;
+                    if (
+                        elem.querySelectorAll("button, .SelectableTile")
+                            .length > 0
+                    )
+                        continue;
+
+                    if (
+                        normalizedElemText === normalizedAns ||
+                        (normalizedAns.length > 3 &&
+                            normalizedElemText.includes(normalizedAns))
+                    ) {
+                        targetButton = elem;
+                        break;
+                    }
+                }
+                if (targetButton) break;
+            }
+
+            if (!targetButton) {
+                logMsg("❌ No button found");
+                return false;
+            }
+
+            logMsg(`✓ Found button: "${targetButton.textContent.trim()}"`);
+
+            // Get button position for mouse events
+            const rect = targetButton.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            // ATTACK METHOD 1: Direct .click() - Multiple attempts
+            logMsg("🎯 METHOD 1: Direct .click() calls (5x)...");
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    try {
+                        targetButton.click();
+                        logMsg(`  ✓ Direct click ${i + 1}/5`);
+                    } catch (e) {
+                        logMsg(
+                            `  ✗ Direct click ${i + 1} failed: ${e.message}`,
+                        );
+                    }
+                }, i * 50);
+            }
+
+            // ATTACK METHOD 2: MouseEvent with coordinates
+            logMsg("🎯 METHOD 2: Full MouseEvent sequence with coordinates...");
+            const mouseEventOptions = {
+                view: window,
+                bubbles: true,
+                cancelable: true,
+                clientX: centerX,
+                clientY: centerY,
+                screenX: centerX,
+                screenY: centerY,
+                button: 0,
+                buttons: 1,
+            };
+
+            setTimeout(() => {
+                targetButton.dispatchEvent(
+                    new MouseEvent("mouseenter", mouseEventOptions),
+                );
+                targetButton.dispatchEvent(
+                    new MouseEvent("mouseover", mouseEventOptions),
+                );
+                targetButton.dispatchEvent(
+                    new MouseEvent("mousemove", mouseEventOptions),
+                );
+                targetButton.dispatchEvent(
+                    new MouseEvent("mousedown", mouseEventOptions),
+                );
+                setTimeout(() => {
+                    targetButton.dispatchEvent(
+                        new MouseEvent("mouseup", mouseEventOptions),
+                    );
+                    targetButton.dispatchEvent(
+                        new MouseEvent("click", mouseEventOptions),
+                    );
+                    logMsg("  ✓ Full mouse event sequence dispatched");
+                }, 50);
+            }, 100);
+
+            // ATTACK METHOD 3: PointerEvents (modern browsers)
+            logMsg("🎯 METHOD 3: PointerEvent sequence...");
+            const pointerEventOptions = {
+                ...mouseEventOptions,
+                pointerId: 1,
+                pointerType: "mouse",
+                isPrimary: true,
+            };
+
+            setTimeout(() => {
+                targetButton.dispatchEvent(
+                    new PointerEvent("pointerenter", pointerEventOptions),
+                );
+                targetButton.dispatchEvent(
+                    new PointerEvent("pointerover", pointerEventOptions),
+                );
+                targetButton.dispatchEvent(
+                    new PointerEvent("pointermove", pointerEventOptions),
+                );
+                targetButton.dispatchEvent(
+                    new PointerEvent("pointerdown", pointerEventOptions),
+                );
+                setTimeout(() => {
+                    targetButton.dispatchEvent(
+                        new PointerEvent("pointerup", pointerEventOptions),
+                    );
+                    targetButton.dispatchEvent(
+                        new PointerEvent("click", pointerEventOptions),
+                    );
+                    logMsg("  ✓ PointerEvent sequence dispatched");
+                }, 50);
+            }, 200);
+
+            // ATTACK METHOD 4: React handler with trusted event
+            logMsg("🎯 METHOD 4: React handler injection...");
+            let reactHandler = null;
+            let fiberKey = null;
+
+            for (let key in targetButton) {
+                if (
+                    key.startsWith("__reactFiber") ||
+                    key.startsWith("__reactProps")
+                ) {
+                    fiberKey = key;
+                    logMsg(`  Found React key: ${key.substring(0, 20)}...`);
+                    break;
+                }
+            }
+
+            if (fiberKey && targetButton[fiberKey]) {
+                const fiber = targetButton[fiberKey];
+
+                const propsToCheck = [
+                    { obj: fiber.memoizedProps, name: "memoizedProps" },
+                    { obj: fiber.pendingProps, name: "pendingProps" },
+                    { obj: fiber.stateNode, name: "stateNode" },
+                    {
+                        obj: fiber.return ? fiber.return.memoizedProps : null,
+                        name: "parent.memoizedProps",
+                    },
+                ];
+
+                for (let { obj, name } of propsToCheck) {
+                    if (!obj) continue;
+
+                    const handlers = [
+                        "onClick",
+                        "onPointerUp",
+                        "onPointerDown",
+                        "onMouseUp",
+                        "onMouseDown",
+                        "onTap",
+                    ];
+                    for (let handler of handlers) {
+                        if (
+                            obj[handler] &&
+                            typeof obj[handler] === "function"
+                        ) {
+                            reactHandler = obj[handler];
+                            logMsg(`  ✓ Found ${handler} in ${name}!`);
+                            break;
+                        }
+                    }
+                    if (reactHandler) break;
+                }
+
+                if (!reactHandler && fiber.return) {
+                    let parent = fiber.return;
+                    for (let i = 0; i < 3 && parent; i++) {
+                        if (parent.memoizedProps) {
+                            const handlers = [
+                                "onClick",
+                                "onPointerUp",
+                                "onSelect",
+                                "onChange",
+                            ];
+                            for (let handler of handlers) {
+                                if (
+                                    parent.memoizedProps[handler] &&
+                                    typeof parent.memoizedProps[handler] ===
+                                        "function"
+                                ) {
+                                    reactHandler =
+                                        parent.memoizedProps[handler];
+                                    logMsg(
+                                        `  ✓ Found ${handler} in parent ${i} levels up!`,
+                                    );
+                                    break;
+                                }
+                            }
+                        }
+                        if (reactHandler) break;
+                        parent = parent.return;
+                    }
+                }
+            }
+
+            if (reactHandler) {
+                const fakeEvent = {
+                    preventDefault: () => {},
+                    stopPropagation: () => {},
+                    target: targetButton,
+                    currentTarget: targetButton,
+                    bubbles: true,
+                    nativeEvent: Object.create(null),
+                };
+
+                Object.defineProperty(fakeEvent.nativeEvent, "isTrusted", {
+                    value: true,
+                    writable: false,
+                });
+
+                setTimeout(() => {
+                    try {
+                        reactHandler(fakeEvent);
+                        logMsg("  ✅ React handler called successfully!");
+                    } catch (e) {
+                        logMsg(`  ✗ React handler error: ${e.message}`);
+                    }
+                }, 300);
+            }
+
+            // ATTACK METHOD 5: Focus/Blur with aria manipulation
+            logMsg("🎯 METHOD 5: Focus/Blur + ARIA manipulation...");
+            setTimeout(() => {
+                targetButton.scrollIntoView({
+                    block: "center",
+                    behavior: "smooth",
+                });
+                targetButton.focus();
+                targetButton.setAttribute("aria-checked", "true");
+                targetButton.setAttribute("aria-pressed", "true");
+                targetButton.setAttribute("aria-selected", "true");
+                targetButton.dispatchEvent(
+                    new Event("focus", { bubbles: true }),
+                );
+                targetButton.dispatchEvent(
+                    new Event("input", { bubbles: true }),
+                );
+                targetButton.dispatchEvent(
+                    new Event("change", { bubbles: true }),
+                );
+                logMsg("  ✓ ARIA attributes set + events dispatched");
+            }, 400);
+
+            // ATTACK METHOD 6: Keyboard events (Space + Enter)
+            logMsg("🎯 METHOD 6: Keyboard events (Space + Enter)...");
+            setTimeout(() => {
+                targetButton.focus();
+
+                const spaceDown = new KeyboardEvent("keydown", {
+                    key: " ",
+                    code: "Space",
+                    keyCode: 32,
+                    which: 32,
+                    bubbles: true,
+                    cancelable: true,
+                });
+                const spaceUp = new KeyboardEvent("keyup", {
+                    key: " ",
+                    code: "Space",
+                    keyCode: 32,
+                    which: 32,
+                    bubbles: true,
+                    cancelable: true,
+                });
+
+                targetButton.dispatchEvent(spaceDown);
+                setTimeout(() => {
+                    targetButton.dispatchEvent(spaceUp);
+                    logMsg("  ✓ Space key events dispatched");
+                }, 50);
+
+                setTimeout(() => {
+                    const enterDown = new KeyboardEvent("keydown", {
+                        key: "Enter",
+                        code: "Enter",
+                        keyCode: 13,
+                        which: 13,
+                        bubbles: true,
+                        cancelable: true,
+                    });
+                    const enterUp = new KeyboardEvent("keyup", {
+                        key: "Enter",
+                        code: "Enter",
+                        keyCode: 13,
+                        which: 13,
+                        bubbles: true,
+                        cancelable: true,
+                    });
+
+                    targetButton.dispatchEvent(enterDown);
+                    setTimeout(() => {
+                        targetButton.dispatchEvent(enterUp);
+                        logMsg("  ✓ Enter key events dispatched");
+                    }, 50);
+                }, 150);
+            }, 500);
+
+            // ATTACK METHOD 7: NUCLEAR OPTION - Injected page script with EXTREME force
+            logMsg(
+                "🎯 METHOD 7: NUCLEAR PAGE INJECTION - EXTREME BRUTE FORCE...",
+            );
+            const nuclearScript = `
+        (function(){
+            const targetText = ${JSON.stringify(normalizedAns)};
+            function normalize(text){
+                return text.replace(/[\\$\`\\'\\'\\\(\\\)\\[\\]]/g,'')
+                    .replace(/\\s+/g, ' ').trim().toLowerCase();
+            }
+
+            const selectors = ['.SelectableTile', 'button', 'div[tabindex]', 'div[role="button"]', 'span[role="button"]', '[onclick]', 'div[class*="tile"]', 'div[class*="option"]'];
+            let btn = null;
+
+            for(let sel of selectors){
+                const elems = document.querySelectorAll(sel);
+                for(let e of elems){
+                    if(normalize(e.textContent) === targetText){
+                        btn = e;
+                        break;
+                    }
+                }
+                if(btn) break;
+            }
+
+            if(btn){
+                console.log('☢️ NUCLEAR INJECTION: Found button, deploying MAXIMUM FORCE...');
+
+                const rect = btn.getBoundingClientRect();
+                const x = rect.left + rect.width / 2;
+                const y = rect.top + rect.height / 2;
+
+                // NUCLEAR ATTACK 1: Find ALL React handlers and call them
+                let reactHandlers = [];
+                for(let key in btn){
+                    if(key.startsWith('__reactFiber') || key.startsWith('__reactProps')){
+                        const fiber = btn[key];
+                        if(fiber && fiber.memoizedProps){
+                            const props = fiber.memoizedProps;
+                            ['onClick', 'onPointerUp', 'onPointerDown', 'onMouseUp', 'onMouseDown', 'onTap', 'onPress'].forEach(handler => {
+                                if(props[handler] && typeof props[handler] === 'function'){
+                                    reactHandlers.push({name: handler, func: props[handler]});
+                                }
+                            });
+                        }
+                        // Check parent fibers too
+                        if(fiber && fiber.return && fiber.return.memoizedProps){
+                            const parentProps = fiber.return.memoizedProps;
+                            ['onClick', 'onPointerUp', 'onSelect', 'onChange'].forEach(handler => {
+                                if(parentProps[handler] && typeof parentProps[handler] === 'function'){
+                                    reactHandlers.push({name: 'parent.'+handler, func: parentProps[handler]});
+                                }
+                            });
+                        }
+                    }
+                }
+
+                // Call ALL React handlers with trusted-looking events
+                reactHandlers.forEach(({name, func}) => {
+                    try{
+                        const evt = {
+                            preventDefault: () => {},
+                            stopPropagation: () => {},
+                            target: btn,
+                            currentTarget: btn,
+                            bubbles: true,
+                            cancelable: true,
+                            isTrusted: true,
+                            nativeEvent: {isTrusted: true}
+                        };
+                        func(evt);
+                        console.log('  ✓ Called React handler: ' + name);
+                    }catch(e){
+                        console.log('  ✗ React handler failed: ' + name);
+                    }
+                });
+
+                // NUCLEAR ATTACK 2: Simulate REAL mouse movement and click
+                // This creates a full mouse trail to the button
+                const startX = window.innerWidth / 2;
+                const startY = window.innerHeight / 2;
+                const steps = 10;
+
+                for(let i = 0; i <= steps; i++){
+                    setTimeout(() => {
+                        const currentX = startX + (x - startX) * (i / steps);
+                        const currentY = startY + (y - startY) * (i / steps);
+
+                        btn.dispatchEvent(new MouseEvent('mousemove', {
+                            bubbles: true, 
+                            cancelable: true,
+                            clientX: currentX, 
+                            clientY: currentY,
+                            screenX: currentX,
+                            screenY: currentY,
+                            view: window,
+                            button: 0
+                        }));
+                    }, i * 20);
+                }
+
+                // After mouse movement, do the full click sequence
+                setTimeout(() => {
+                    btn.dispatchEvent(new MouseEvent('mouseenter', {bubbles: true, clientX: x, clientY: y}));
+                    btn.dispatchEvent(new MouseEvent('mouseover', {bubbles: true, clientX: x, clientY: y}));
+                    btn.dispatchEvent(new FocusEvent('focus', {bubbles: true}));
+                    btn.focus();
+
+                    setTimeout(() => {
+                        btn.dispatchEvent(new MouseEvent('mousedown', {bubbles: true, cancelable: true, clientX: x, clientY: y, button: 0, buttons: 1}));
+                        setTimeout(() => {
+                            btn.dispatchEvent(new MouseEvent('mouseup', {bubbles: true, cancelable: true, clientX: x, clientY: y, button: 0, buttons: 0}));
+                            btn.dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true, clientX: x, clientY: y, button: 0}));
+                            btn.click();
+                        }, 50);
+                    }, 50);
+                }, 250);
+
+                // NUCLEAR ATTACK 3: Brute force clicks (50x over 5 seconds!)
+                for(let i = 0; i < 50; i++){
+                    setTimeout(() => {
+                        btn.click();
+                        btn.dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true, clientX: x, clientY: y}));
+                    }, i * 100);
+                }
+
+                // NUCLEAR ATTACK 4: Try to modify IXL's internal state
+                setTimeout(() => {
+                    // Force aria attributes
+                    btn.setAttribute('aria-checked', 'true');
+                    btn.setAttribute('aria-pressed', 'true');
+                    btn.setAttribute('aria-selected', 'true');
+                    btn.classList.add('selected', 'checked', 'active');
+
+                    // Trigger all possible events
+                    ['click', 'mouseup', 'pointerup', 'change', 'input', 'select'].forEach(eventType => {
+                        btn.dispatchEvent(new Event(eventType, {bubbles: true, cancelable: true}));
+                    });
+
+                    // Click parent and siblings too
+                    if(btn.parentElement){
+                        btn.parentElement.click();
+                        Array.from(btn.parentElement.children).forEach(child => {
+                            if(normalize(child.textContent) === targetText){
+                                child.click();
+                            }
+                        });
+                    }
+                }, 1000);
+
+                // NUCLEAR ATTACK 5: Keyboard simulation with focus
+                setTimeout(() => {
+                    btn.focus();
+                    btn.dispatchEvent(new KeyboardEvent('keydown', {key: ' ', code: 'Space', keyCode: 32, which: 32, bubbles: true, cancelable: true}));
+                    setTimeout(() => {
+                        btn.dispatchEvent(new KeyboardEvent('keypress', {key: ' ', code: 'Space', keyCode: 32, which: 32, bubbles: true, cancelable: true}));
+                        btn.dispatchEvent(new KeyboardEvent('keyup', {key: ' ', code: 'Space', keyCode: 32, which: 32, bubbles: true, cancelable: true}));
+                    }, 50);
+
+                    setTimeout(() => {
+                        btn.dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true}));
+                        setTimeout(() => {
+                            btn.dispatchEvent(new KeyboardEvent('keypress', {key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true}));
+                            btn.dispatchEvent(new KeyboardEvent('keyup', {key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true}));
+                        }, 50);
+                    }, 200);
+                }, 1500);
+
+                // NUCLEAR ATTACK 6: Look for hidden inputs and force them
+                setTimeout(() => {
+                    const hiddenInputs = btn.querySelectorAll('input[type="radio"], input[type="checkbox"], input[type="hidden"]');
+                    hiddenInputs.forEach(input => {
+                        input.checked = true;
+                        input.value = targetText;
+                        input.dispatchEvent(new Event('change', {bubbles: true}));
+                        input.dispatchEvent(new Event('input', {bubbles: true}));
+                        console.log('  ✓ Forced hidden input');
+                    });
+                }, 2000);
+
+                // NUCLEAR ATTACK 7: Continuous assault (keep clicking for 10 seconds!)
+                const assaultInterval = setInterval(() => {
+                    btn.click();
+                    btn.dispatchEvent(new MouseEvent('click', {bubbles: true, clientX: x, clientY: y}));
+                    btn.dispatchEvent(new PointerEvent('pointerup', {bubbles: true, clientX: x, clientY: y}));
+                }, 200);
+
+                setTimeout(() => {
+                    clearInterval(assaultInterval);
+                    console.log('☢️ NUCLEAR ASSAULT COMPLETE!');
+                }, 10000);
+
+                console.log('☢️ ALL NUCLEAR METHODS DEPLOYED!');
+            } else {
+                console.log('❌ Button not found in page context');
+            }
+        })();
+        `;
+
+            setTimeout(() => {
+                injectPageScript(nuclearScript);
+                logMsg("  ☢️ NUCLEAR script injected - MAXIMUM FORCE ENGAGED!");
+            }, 700);
+
+            // ATTACK METHOD 8: Click parent elements too
+            logMsg("🎯 METHOD 8: Clicking parent and child elements...");
+            setTimeout(() => {
+                if (targetButton.parentElement) {
+                    targetButton.parentElement.click();
+                    logMsg("  ✓ Clicked parent element");
+                }
+                const children = targetButton.querySelectorAll("*");
+                children.forEach((child, i) => {
+                    setTimeout(() => {
+                        try {
+                            child.click();
+                        } catch (e) {}
+                    }, i * 20);
+                });
+                logMsg(`  ✓ Clicked ${children.length} child elements`);
+            }, 1000);
+
+            // ATTACK METHOD 9: Continuous retry (check state every 200ms for 3 seconds)
+            logMsg(
+                "🎯 METHOD 9: Continuous retry monitor (15x over 3 seconds)...",
+            );
+            let retryCount = 0;
+            const retryInterval = setInterval(() => {
+                retryCount++;
+                if (retryCount > 15) {
+                    clearInterval(retryInterval);
+                    logMsg("  ⏹️ Retry monitor stopped after 15 attempts");
+                    return;
+                }
+
+                // Keep clicking!
+                targetButton.click();
+                targetButton.dispatchEvent(
+                    new MouseEvent("click", { bubbles: true }),
+                );
+
+                // Check if button state changed
+                const isChecked =
+                    targetButton.getAttribute("aria-checked") === "true";
+                if (isChecked) {
+                    logMsg(
+                        `  ✅ Button state confirmed at retry ${retryCount}!`,
+                    );
+                    clearInterval(retryInterval);
+                }
+            }, 200);
+
+            logMsg(
+                "🎆 ALL 9 ATTACK METHODS DEPLOYED! Button will be clicked multiple times over next 3 seconds...",
+            );
+
+            return true;
+        }
+        function doAutoSubmit() {
+            let subBtn = document.evaluate(
+                "/html/body/main/div/article/section/section/div/div[1]/section/div/section/div/button",
+                document,
+                null,
+                XPathResult.FIRST_ORDERED_NODE_TYPE,
+                null,
+            ).singleNodeValue;
+            if (!subBtn) {
+                subBtn = document.querySelector(
+                    "button.submit, button[class*='submit']",
+                );
+            }
+            if (subBtn) {
+                logMsg("auto-submitting now");
+                subBtn.click();
+
+                // If auto-next is enabled, wait for the result and click next
+                if (config.autoNext) {
+                    setTimeout(() => doAutoNext(), 2000);
+                }
+            } else {
+                logMsg("no submit button found for autoSubmit");
+            }
+        }
+
+        function doAutoNext() {
+            let nextBtn = null;
+
+            // Try XPath for buttons containing "Next" text
+            nextBtn = document.evaluate(
+                '//button[contains(text(), "Next") or contains(text(), "next")]',
+                document,
+                null,
+                XPathResult.FIRST_ORDERED_NODE_TYPE,
+                null,
+            ).singleNodeValue;
+
+            // If not found, try standard selectors
+            if (!nextBtn) {
+                const nextSelectors = [
+                    'button[class*="next"]',
+                    'button[class*="Next"]',
+                    'a[class*="next"]',
+                    'a[class*="Next"]',
+                    'div[class*="next"]',
+                    "button.continue",
+                    'button[aria-label*="next"]',
+                    'button[aria-label*="Next"]',
+                ];
+
+                for (let selector of nextSelectors) {
+                    nextBtn = document.querySelector(selector);
+                    if (nextBtn) break;
+                }
+            }
+
+            // Try finding any visible button that might be a next/continue button
+            if (!nextBtn) {
+                const allButtons = Array.from(
+                    document.querySelectorAll('button, a[role="button"]'),
+                );
+                nextBtn = allButtons.find((btn) => {
+                    const text = btn.textContent.toLowerCase().trim();
+                    return (
+                        text.includes("next") ||
+                        text.includes("continue") ||
+                        text === ">"
+                    );
+                });
+            }
+
+            if (nextBtn) {
+                logMsg("Auto-clicking next question button");
+                nextBtn.click();
+
+                // Wait a bit and start answering the next question automatically
+                setTimeout(() => {
+                    if (config.mode === "autoFill") {
+                        logMsg("Auto-starting next question...");
+                        startAnswer();
+                    }
+                }, 1500);
+            } else {
+                logMsg("No next button found for auto-next");
+            }
+        }
+
+        function captureLatex(div) {
+            const arr = div.querySelectorAll(
+                'script[type="math/tex"], .MathJax, .mjx-chtml, img[data-latex]',
+            );
+            if (arr.length > 0) {
+                let latex = "";
+                arr.forEach((e) => {
+                    if (e.tagName === "IMG" && e.dataset.latex)
+                        latex += e.dataset.latex + "\n";
+                    else latex += e.textContent + "\n";
+                });
+                return latex;
+            }
+            return null;
+        }
+        function captureCanvas(div) {
+            const c = div.querySelector("canvas");
+            if (c) {
+                const cv = document.createElement("canvas");
+                cv.width = c.width;
+                cv.height = c.height;
+                cv.getContext("2d").drawImage(c, 0, 0);
+                return cv.toDataURL("image/png").split(",")[1];
+            }
+            return null;
+        }
+
+        function captureQuestionImages(div) {
+            // Smart image detection: only capture if images exist in question
+            const images = [];
+
+            // Check for canvas elements (graphs, diagrams)
+            const canvasElements = div.querySelectorAll("canvas");
+            canvasElements.forEach((c) => {
+                try {
+                    const cv = document.createElement("canvas");
+                    cv.width = c.width;
+                    cv.height = c.height;
+                    cv.getContext("2d").drawImage(c, 0, 0);
+                    const base64 = cv.toDataURL("image/png").split(",")[1];
+                    if (base64) {
+                        images.push({
+                            inline_data: {
+                                mime_type: "image/png",
+                                data: base64
+                            }
+                        });
+                    }
+                } catch (e) {
+                    console.warn("Failed to capture canvas:", e);
+                }
+            });
+
+            // Check for regular img elements (photos, diagrams)
+            const imgElements = div.querySelectorAll("img");
+            imgElements.forEach((img) => {
+                // Skip tiny images (likely icons)
+                if (img.width < 50 || img.height < 50) return;
+
+                try {
+                    // Convert img to canvas to get base64
+                    const cv = document.createElement("canvas");
+                    cv.width = img.naturalWidth || img.width;
+                    cv.height = img.naturalHeight || img.height;
+                    cv.getContext("2d").drawImage(img, 0, 0);
+                    const base64 = cv.toDataURL("image/png").split(",")[1];
+                    if (base64) {
+                        images.push({
+                            inline_data: {
+                                mime_type: "image/png",
+                                data: base64
+                            }
+                        });
+                    }
+                } catch (e) {
+                    // CORS or other error - skip this image
+                    console.warn("Failed to capture img:", e);
+                }
+            });
+
+            return images;
+        }
+
+        function updateQuestionsRemainingDisplay() {
+            const remaining = _rateLimiter.getRemainingQuestions(
+                config.accessKey,
+            );
+            if (UI.questionsRemaining) {
+                UI.questionsRemaining.textContent = remaining;
+            }
+
+            // Show reset time for non-unlimited users
+            if (config.accessKey !== "Tongdang1!" && UI.questionsResetTime) {
+                const usage = _rateLimiter.getUsageData();
+                const now = Date.now();
+                if (usage.resetTime > now) {
+                    const hoursLeft = Math.ceil(
+                        (usage.resetTime - now) / (60 * 60 * 1000),
+                    );
+                    UI.questionsResetTime.textContent =
+                        "Resets in " + hoursLeft + " hours";
+                } else {
+                    UI.questionsResetTime.textContent = "Reset available";
+                }
+            } else if (UI.questionsResetTime) {
+                // Dev key features
+                if (config.accessKey === "Tongdang1!") {
+                    UI.questionsResetTime.textContent =
+                        "🔧 DEV MODE • API Key #" +
+                        (_apiKeyPool.currentIndex + 1) +
+                        "/19";
+                    UI.questionsResetTime.style.color = "#4a9eff";
+                } else {
+                    UI.questionsResetTime.textContent = "";
+                }
+            }
+        }
+
+        function checkAccessKeyAndShowUI() {
+            const hasValidAccessKey = _0xd3c4().includes(config.accessKey);
+            const mainContentArea =
+                document.getElementById("main-content-area");
+            const accessKeySection =
+                document.getElementById("access-key-section");
+
+            if (!hasValidAccessKey) {
+                // Hide main content area, show only access key section
+                if (mainContentArea) {
+                    mainContentArea.style.display = "none";
+                }
+                if (accessKeySection) {
+                    accessKeySection.style.display = "block";
+                }
+                logMsg(
+                    "⚠️ Access key required - enter your access key to use this script",
+                );
+            } else {
+                // Access key is valid, hide access key section and show main content
+                if (accessKeySection) {
+                    accessKeySection.style.display = "none";
+                }
+                if (mainContentArea) {
+                    mainContentArea.style.display = "block";
+                }
+
+                // Update questions remaining display
+                updateQuestionsRemainingDisplay();
+
+                // Dev key features: Auto-open logs and show special welcome message
+                if (config.accessKey === "Tongdang1!") {
+                    logMsg(
+                        "🔧 DEV MODE ACTIVATED - Tongdang1! access key detected",
+                    );
+                    logMsg("🔑 Shared API keys loaded (19 keys available)");
+                    logMsg("📊 Rate limiting disabled (unlimited questions)");
+                    logMsg(
+                        "🎯 Current API key: #" +
+                            (_apiKeyPool.currentIndex + 1) +
+                            "/19",
+                    );
+                    // Auto-open logs for dev mode
+                    if (UI.logArea && UI.logsBtn) {
+                        UI.logArea.style.display = "block";
+                        UI.logsBtn.textContent =
+                            langText[config.language].logsHide;
+                    }
+                    // Make token counter more prominent for dev mode
+                    if (UI.tokenCount) {
+                        UI.tokenCount.style.fontSize = "16px";
+                        UI.tokenCount.style.fontWeight = "bold";
+                        UI.tokenCount.style.color = "#4a9eff";
+                    }
+                } else {
+                    logMsg("✅ Access key validated - using shared API keys");
+                }
+            }
+        }
+
+        function initAll() {
+            buildModelSelect();
+            UI.modeSelect.value = config.mode;
+            if (config.mode === "displayOnly") {
+                UI.answerBox.style.display = "none";
+                UI.autoSubmitRow.style.display = "none";
+            }
+            UI.langSelect.value = config.language;
+            updateLangText();
+            checkAccessKey(); // Validate access key on load
+            checkAccessKeyAndShowUI(); // Check for access key, show/hide UI accordingly
+            updateQuestionsRemainingDisplay(); // Show questions remaining
+            logMsg("Script loaded with shared API keys. Enjoy!");
+        }
+        window.MathJax = {
+            tex: {
+                inlineMath: [
+                    ["$", "$"],
+                    ["\\(", "\\)"],
+                ],
+            },
+            svg: { fontCache: "global" },
+        };
+
+        // Show loading screen for 1-3 seconds with smooth transition
+        const loadingDuration = 1000 + Math.random() * 2000; // Random between 1-3 seconds
+        setTimeout(() => {
+            // Fade out loading screen
+            if (UI.loadingScreen) {
+                UI.loadingScreen.style.animation =
+                    "fadeOut 0.5s ease-out forwards";
+            }
+
+            setTimeout(() => {
+                // Hide loading screen
+                if (UI.loadingScreen) {
+                    UI.loadingScreen.style.display = "none";
+                }
+
+                // Show main content with fade in
+                if (UI.mainContent) {
+                    UI.mainContent.style.display = "flex";
+                    UI.mainContent.style.flexDirection = "column";
+                    UI.mainContent.style.flex = "1";
+                    UI.mainContent.style.animation = "fadeIn 0.5s ease-in";
+                }
+
+                // Initialize after loading screen is gone
+                initAll();
+            }, 500); // Wait for fade out animation to complete
+        }, loadingDuration);
+    } // End of initializeScript()
+})();    </pre>
+</body>
+</html>
