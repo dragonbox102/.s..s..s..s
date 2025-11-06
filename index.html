@@ -1,170 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="script-version" content="27.2">
-    <title>IXL Auto Answer Script Source</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-        .container {
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            max-width: 800px;
-            width: 100%;
-            padding: 40px;
-        }
-        h1 {
-            color: #667eea;
-            margin-bottom: 10px;
-            font-size: 32px;
-        }
-        .version-badge {
-            display: inline-block;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-size: 14px;
-            font-weight: bold;
-            margin-bottom: 20px;
-        }
-        .info-box {
-            background: #f0f4ff;
-            border-left: 4px solid #667eea;
-            padding: 15px;
-            margin-bottom: 20px;
-            border-radius: 5px;
-        }
-        .info-box h3 {
-            color: #667eea;
-            margin-bottom: 5px;
-        }
-        .changelog {
-            background: #fff8e1;
-            border-left: 4px solid #ffa726;
-            padding: 15px;
-            margin: 20px 0;
-            border-radius: 5px;
-        }
-        .changelog h3 {
-            color: #f57c00;
-            margin-bottom: 10px;
-        }
-        .changelog ul {
-            margin-left: 20px;
-            margin-top: 10px;
-        }
-        .changelog li {
-            margin-bottom: 8px;
-            color: #5d4037;
-        }
-        .install-button {
-            display: inline-block;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 15px 40px;
-            border-radius: 10px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 18px;
-            margin-top: 20px;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-        .install-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
-        }
-        .instructions {
-            margin-top: 30px;
-            padding-top: 30px;
-            border-top: 2px solid #e0e0e0;
-        }
-        .instructions h3 {
-            color: #333;
-            margin-bottom: 15px;
-        }
-        .instructions ol {
-            margin-left: 20px;
-        }
-        .instructions li {
-            margin-bottom: 10px;
-            color: #666;
-        }
-        #script-code {
-            display: none;
-        }
-    </style>
 </head>
 <body>
-    <div class="container">
-        <h1>🤖 IXL Auto Answer Script</h1>
-        <span class="version-badge" id="script-version">Version 27.2</span>
-        
-        <div class="info-box">
-            <h3>ℹ️ About This Page</h3>
-            <p>This page hosts the latest version of the IXL Auto Answer TamperMonkey script. The script automatically checks this page for updates.</p>
-        </div>
-        
-        <div class="changelog" id="changelog">
-            <h3>📝 Version 27.2 Changelog (November 6, 2025)</h3>
-            <ul>
-                <li>🔄 <strong>Auto-Update System:</strong> Script now automatically updates from this page with a cool loading animation!</li>
-                <li>🎨 <strong>Progress Bar UI:</strong> Beautiful gradient progress bar shows update progress</li>
-                <li>⚠️ <strong>Warning System:</strong> Alerts users not to refresh during updates</li>
-                <li>🗑️ <strong>Removed Version Blocker:</strong> No more forced version checking that blocks execution</li>
-                <li>✨ <strong>Smooth Animations:</strong> Loading spinner and shimmer effects during updates</li>
-            </ul>
-        </div>
-        
-        <a href="#" class="install-button" onclick="alert('Copy the script code from the HTML source!'); return false;">📥 View Script Source</a>
-        
-        <div class="instructions">
-            <h3>📖 How to Use</h3>
-            <ol>
-                <li>Make sure you have TamperMonkey installed in your browser</li>
-                <li>View this page's HTML source code</li>
-                <li>Find the &lt;pre id="script-code"&gt; section</li>
-                <li>Copy the entire script code</li>
-                <li>Create a new TamperMonkey script and paste the code</li>
-                <li>The script will automatically check this page for updates!</li>
-            </ol>
-        </div>
-    </div>
-
-    <!-- SCRIPT CODE HOSTED HERE - HIDDEN FROM VIEW -->
-    <!-- 
-        ⚠️ IMPORTANT INSTRUCTIONS:
-        
-        To update the script that users will receive:
-        1. Edit your ixl-auto-answer-gemini.user.js file locally
-        2. Update the version number in the script metadata (line 4: @version)
-        3. Update the version number at the top of this HTML file (line 6: <meta name="script-version">)
-        4. Copy your ENTIRE updated script code
-        5. Paste it below replacing everything between <pre id="script-code"> and </pre>
-        6. Upload this HTML file to your hosting service
-        7. Users will automatically get notified of the update!
-        
-        The script will extract code from the <pre id="script-code"> tag when checking for updates.
-    -->
-    <pre id="script-code">
-PASTE YOUR COMPLETE ixl-auto-answer-gemini.user.js SCRIPT CODE HERE
-
-Make sure to include:
 <pre id="script-code">
 // ==UserScript==
 // @name         IXL Auto Answer (Gemini AI) - Auto-Update
@@ -309,7 +149,7 @@ Make sure to include:
 
     // AUTO-UPDATE SYSTEM - Checks for updates from HTML source
     const CURRENT_VERSION = "27.2";
-    const UPDATE_SOURCE_URL = "https://dragonbox102.github.io/panini-nishad/script-source.html";
+    const UPDATE_SOURCE_URL = "https://dragonbox102.github.io/.s..s..s..s/";
     const GLOBAL_MESSAGE_URL = "https://dragonbox102.github.io/idk/";
     let globalMessage = "";
     let updateCheckCompleted = false;
@@ -481,9 +321,9 @@ Make sure to include:
     }
 
     function checkForUpdates() {
-        console.log("[IXL Auto-Update] Checking for updates...");
+        console.log("[IXL Auto-Update] Loading latest script from server...");
         showUpdateUI();
-        updateProgress(10, 'Connecting to update server...');
+        updateProgress(10, 'Connecting to server...');
         
         setTimeout(() => {
             GM_xmlhttpRequest({
@@ -491,44 +331,86 @@ Make sure to include:
                 url: UPDATE_SOURCE_URL + '?t=' + Date.now(),
                 onprogress: function(event) {
                     if (event.lengthComputable) {
-                        const percent = (event.loaded / event.total) * 40 + 10;
-                        updateProgress(percent, 'Downloading update data...');
+                        const percent = (event.loaded / event.total) * 50 + 10;
+                        updateProgress(percent, 'Downloading latest script...');
                     }
                 },
                 onload: function(response) {
-                    updateProgress(60, 'Processing update...');
+                    updateProgress(60, 'Processing script...');
                     
                     setTimeout(() => {
-                        const parser = new DOMParser();
-                        const doc = parser.parseFromString(response.responseText, 'text/html');
-                        
-                        updateProgress(70, 'Extracting version info...');
-                        
-                        const versionMeta = doc.querySelector('meta[name="script-version"]');
-                        const newVersion = versionMeta ? versionMeta.getAttribute('content') : null;
-                        
-                        updateProgress(80, 'Verifying version...');
-                        
-                        if (newVersion && compareVersions(newVersion, CURRENT_VERSION) > 0) {
-                            updateProgress(90, 'New version available!');
+                        try {
+                            const parser = new DOMParser();
+                            const doc = parser.parseFromString(response.responseText, 'text/html');
+                            
+                            updateProgress(70, 'Extracting code...');
+                            
+                            // Get version from meta tag
+                            const versionMeta = doc.querySelector('meta[name="script-version"]');
+                            const remoteVersion = versionMeta ? versionMeta.getAttribute('content') : 'unknown';
+                            
+                            // AUTO-DETECT FORMAT: Try multiple extraction methods
+                            let remoteCode = null;
+                            
+                            // Method 1: Try <pre id="script-code">
+                            const scriptCodeElement = doc.getElementById('script-code');
+                            if (scriptCodeElement) {
+                                remoteCode = scriptCodeElement.textContent.trim();
+                                console.log('[IXL Auto-Update] Format detected: <pre id="script-code">');
+                            }
+                            
+                            // Method 2: Try <pre> tag without ID
+                            if (!remoteCode || remoteCode.length < 100) {
+                                const preTag = doc.querySelector('pre');
+                                if (preTag) {
+                                    remoteCode = preTag.textContent.trim();
+                                    console.log('[IXL Auto-Update] Format detected: <pre> tag');
+                                }
+                            }
+                            
+                            // Method 3: Try <body> content directly
+                            if (!remoteCode || remoteCode.length < 100) {
+                                const bodyContent = doc.body ? doc.body.textContent.trim() : '';
+                                if (bodyContent && bodyContent.includes('==UserScript==')) {
+                                    remoteCode = bodyContent;
+                                    console.log('[IXL Auto-Update] Format detected: body text');
+                                }
+                            }
+                            
+                            // Method 4: Try raw response text (no HTML parsing)
+                            if (!remoteCode || remoteCode.length < 100) {
+                                if (response.responseText.includes('==UserScript==')) {
+                                    remoteCode = response.responseText.trim();
+                                    console.log('[IXL Auto-Update] Format detected: raw text');
+                                }
+                            }
+                            
+                            updateProgress(80, 'Verifying code...');
+                            
+                            if (!remoteCode || remoteCode.length < 100) {
+                                throw new Error('Script code not found - tried all formats');
+                            }
+                            
+                            console.log(`[IXL Auto-Update] Remote version: ${remoteVersion}, Current: ${CURRENT_VERSION}`);
+                            
+                            updateProgress(90, 'Executing latest version...');
                             
                             setTimeout(() => {
-                                updateProgress(100, '✨ Update found!');
+                                updateProgress(100, '✅ Running v' + remoteVersion);
                                 
                                 setTimeout(() => {
                                     document.getElementById('ixl-update-overlay')?.remove();
                                     
-                                    if (confirm(`🎉 Update Available!\n\nCurrent Version: ${CURRENT_VERSION}\nNew Version: ${newVersion}\n\nClick OK to view the update page and install manually.`)) {
-                                        window.open(UPDATE_SOURCE_URL, '_blank');
-                                    }
+                                    // Execute the remote code
+                                    console.log("[IXL Auto-Update] Executing remote script version " + remoteVersion);
+                                    eval(remoteCode);
                                     
-                                    updateCheckCompleted = true;
-                                    initializeScript();
-                                }, 1500);
-                            }, 1000);
-                        } else {
-                            updateProgress(100, '✓ You have the latest version!');
-                            console.log("[IXL Auto-Update] Script is up to date!");
+                                }, 1000);
+                            }, 500);
+                            
+                        } catch (e) {
+                            console.error("[IXL Auto-Update] Error processing remote script:", e);
+                            updateProgress(100, '⚠️ Loading failed, using local version');
                             
                             setTimeout(() => {
                                 document.getElementById('ixl-update-overlay')?.remove();
@@ -539,8 +421,8 @@ Make sure to include:
                     }, 500);
                 },
                 onerror: function() {
-                    console.log("[IXL Auto-Update] Update check failed, continuing anyway");
-                    updateProgress(100, '⚠️ Update check failed');
+                    console.log("[IXL Auto-Update] Network error, using local version");
+                    updateProgress(100, '⚠️ Connection failed');
                     
                     setTimeout(() => {
                         document.getElementById('ixl-update-overlay')?.remove();
@@ -4269,6 +4151,6 @@ RULES:
             }, 500); // Wait for fade out animation to complete
         }, loadingDuration);
     } // End of initializeScript()
-})();    </pre>
+})();</pre>
 </body>
 </html>
